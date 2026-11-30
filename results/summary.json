@@ -1,20 +1,20 @@
 {
   "schema": 2,
   "task_version": 3,
-  "updated": "2026-11-29T11:37:59+00:00",
-  "date": "2026-11-29",
+  "updated": "2026-11-30T11:21:46+00:00",
+  "date": "2026-11-30",
   "variant": {
-    "split": "allocate_units",
-    "tie": "later",
-    "sep": ";",
-    "quote": "'",
+    "split": "split",
+    "tie": "earlier",
+    "sep": "|",
+    "quote": "\"",
     "rounding": "half_even",
     "who": "account",
-    "symbol": "$",
+    "symbol": "\u00a3",
     "schedule": {
       "rule": "or",
       "wrap": true,
-      "years": 20
+      "years": 10
     },
     "units": "dhms"
   },
@@ -3741,37 +3741,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-18",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 12,
+      "runs": 13,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
-      "median_seconds_30": 225.4,
+      "median_seconds_30": 219.8,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 190.4,
+        "wall_seconds": 188.2,
         "tokens": {
-          "input": 36231,
-          "cache_read": 191616,
+          "input": 34663,
+          "cache_read": 194432,
           "cache_write": 0,
-          "output": 8706,
-          "reasoning": 2730
+          "output": 8584,
+          "reasoning": 2420
         },
-        "api_cost_usd": 0.178684,
+        "api_cost_usd": 0.174609,
         "limits": {
           "before": {
             "five_hour": 0.0,
-            "seven_day": 0.0
+            "seven_day": 0.21
           },
           "after": {
             "five_hour": 0.02,
-            "seven_day": 0.0
+            "seven_day": 0.21
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -4052,6 +4052,29 @@
           "plan": "ChatGPT",
           "tokens": 236553,
           "output": 8706
+        },
+        {
+          "date": "2026-11-30",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 188.2,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.0,
+              "seven_day": 0.21
+            },
+            "after": {
+              "five_hour": 0.02,
+              "seven_day": 0.21
+            }
+          },
+          "api_cost_usd": 0.174609,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 237679,
+          "output": 8584
         }
       ]
     },
@@ -4065,37 +4088,37 @@
       "retired": null,
       "until": "2026-11-30",
       "first": "2026-10-21",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 33,
+      "runs": 34,
       "pass_rate_30": 0.9,
       "mean_score_30": 0.999,
-      "median_seconds_30": 141.7,
+      "median_seconds_30": 143.1,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 116.8,
+        "wall_seconds": 142.7,
         "tokens": {
-          "input": 9829,
-          "cache_read": 160384,
+          "input": 35067,
+          "cache_read": 160896,
           "cache_write": 0,
-          "output": 5194,
-          "reasoning": 782
+          "output": 5842,
+          "reasoning": 1115
         },
-        "api_cost_usd": 0.087636,
+        "api_cost_usd": 0.144644,
         "limits": {
           "before": {
             "five_hour": 0.02,
-            "seven_day": 0.0
+            "seven_day": 0.21
           },
           "after": {
             "five_hour": 0.03,
-            "seven_day": 0.0
+            "seven_day": 0.21
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -4876,6 +4899,29 @@
           "plan": "ChatGPT",
           "tokens": 175407,
           "output": 5194
+        },
+        {
+          "date": "2026-11-30",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 142.7,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.02,
+              "seven_day": 0.21
+            },
+            "after": {
+              "five_hour": 0.03,
+              "seven_day": 0.21
+            }
+          },
+          "api_cost_usd": 0.144644,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 201805,
+          "output": 5842
         }
       ]
     },
@@ -4889,37 +4935,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-30",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 24,
-      "pass_rate_30": 0.917,
-      "mean_score_30": 0.999,
-      "median_seconds_30": 77.3,
+      "runs": 25,
+      "pass_rate_30": 0.92,
+      "mean_score_30": 1.0,
+      "median_seconds_30": 77.4,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 77.4,
+        "wall_seconds": 85.0,
         "tokens": {
-          "input": 20016,
-          "cache_read": 99968,
+          "input": 8733,
+          "cache_read": 111232,
           "cache_write": 0,
-          "output": 3805,
-          "reasoning": 250
+          "output": 4068,
+          "reasoning": 202
         },
-        "api_cost_usd": 0.044039,
+        "api_cost_usd": 0.034635,
         "limits": {
           "before": {
             "five_hour": 0.03,
-            "seven_day": 0.0
+            "seven_day": 0.21
           },
           "after": {
             "five_hour": 0.04,
-            "seven_day": 0.01
+            "seven_day": 0.21
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -5488,6 +5534,29 @@
           "plan": "ChatGPT",
           "tokens": 123789,
           "output": 3805
+        },
+        {
+          "date": "2026-11-30",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 85.0,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.03,
+              "seven_day": 0.21
+            },
+            "after": {
+              "five_hour": 0.04,
+              "seven_day": 0.21
+            }
+          },
+          "api_cost_usd": 0.034635,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 124033,
+          "output": 4068
         }
       ]
     },
@@ -5501,37 +5570,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-18",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 12,
+      "runs": 13,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
       "median_seconds_30": 105.5,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 105.4,
+        "wall_seconds": 113.4,
         "tokens": {
-          "input": 24093,
-          "cache_read": 139264,
+          "input": 10097,
+          "cache_read": 151552,
           "cache_write": 0,
-          "output": 4220,
-          "reasoning": 156
+          "output": 3912,
+          "reasoning": 208
         },
-        "api_cost_usd": 0.41725,
+        "api_cost_usd": 0.297877,
         "limits": {
           "before": {
             "five_hour": 0.04,
-            "seven_day": 0.01
+            "seven_day": 0.21
           },
           "after": {
-            "five_hour": 0.1,
-            "seven_day": 0.02
+            "five_hour": 0.09,
+            "seven_day": 0.22
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -5812,6 +5881,29 @@
           "plan": "ChatGPT",
           "tokens": 167577,
           "output": 4220
+        },
+        {
+          "date": "2026-11-30",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 113.4,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.04,
+              "seven_day": 0.21
+            },
+            "after": {
+              "five_hour": 0.09,
+              "seven_day": 0.22
+            }
+          },
+          "api_cost_usd": 0.297877,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 165561,
+          "output": 3912
         }
       ]
     },
@@ -5825,37 +5917,37 @@
       "retired": null,
       "until": "2026-11-30",
       "first": "2026-10-21",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 33,
+      "runs": 34,
       "pass_rate_30": 0.867,
       "mean_score_30": 0.999,
-      "median_seconds_30": 122.2,
+      "median_seconds_30": 122.3,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 112.2,
+        "wall_seconds": 120.7,
         "tokens": {
-          "input": 11168,
-          "cache_read": 137984,
+          "input": 11515,
+          "cache_read": 138496,
           "cache_write": 0,
-          "output": 4429,
-          "reasoning": 398
+          "output": 4406,
+          "reasoning": 451
         },
-        "api_cost_usd": 0.471114,
+        "api_cost_usd": 0.473946,
         "limits": {
           "before": {
-            "five_hour": 0.11,
-            "seven_day": 0.02
+            "five_hour": 0.09,
+            "seven_day": 0.22
           },
           "after": {
-            "five_hour": 0.15,
-            "seven_day": 0.02
+            "five_hour": 0.13,
+            "seven_day": 0.23
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -6641,6 +6733,29 @@
           "plan": "ChatGPT",
           "tokens": 153581,
           "output": 4429
+        },
+        {
+          "date": "2026-11-30",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 120.7,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.09,
+              "seven_day": 0.22
+            },
+            "after": {
+              "five_hour": 0.13,
+              "seven_day": 0.23
+            }
+          },
+          "api_cost_usd": 0.473946,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 154417,
+          "output": 4406
         }
       ]
     },
@@ -6654,37 +6769,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-30",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 24,
-      "pass_rate_30": 0.167,
+      "runs": 25,
+      "pass_rate_30": 0.16,
       "mean_score_30": 0.953,
-      "median_seconds_30": 101.8,
+      "median_seconds_30": 99.7,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": false,
-        "score": 0.987,
-        "hidden_passed": 155,
+        "score": 0.943,
+        "hidden_passed": 148,
         "hidden_total": 157,
-        "wall_seconds": 105.6,
+        "wall_seconds": 84.0,
         "tokens": {
-          "input": 26176,
-          "cache_read": 233088,
+          "input": 25770,
+          "cache_read": 214016,
           "cache_write": 0,
-          "output": 4870,
-          "reasoning": 925
+          "output": 3902,
+          "reasoning": 265
         },
-        "api_cost_usd": 0.007383,
+        "api_cost_usd": 0.006668,
         "limits": {
           "before": {
-            "five_hour": 0.15,
-            "seven_day": 0.02
+            "five_hour": 0.14,
+            "seven_day": 0.23
           },
           "after": {
-            "five_hour": 0.16,
-            "seven_day": 0.02
+            "five_hour": 0.14,
+            "seven_day": 0.23
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -7354,6 +7469,29 @@
             "by": "claude-opus-5-5",
             "note": "When a whole day field was `?`, the parser stored its special list as `None`, so `next_run('0 7 ? * ?', ...)` crashed, even though the spec says `?` means the same as `*`. It also reduced 7 to 0 before deciding whether a day-of-week range wraps, which turned `0-7/4` into just Sunday. The spec only wraps a range when A is greater than B, so `0-7/4` is 0 and 4 and includes Thursday."
           }
+        },
+        {
+          "date": "2026-11-30",
+          "passed": false,
+          "score": 0.943,
+          "wall_seconds": 84.0,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.14,
+              "seven_day": 0.23
+            },
+            "after": {
+              "five_hour": 0.14,
+              "seven_day": 0.23
+            }
+          },
+          "api_cost_usd": 0.006668,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 243688,
+          "output": 3902
         }
       ]
     },
@@ -7367,37 +7505,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-15",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "ChatGPT",
       "effort": "high",
-      "runs": 15,
-      "pass_rate_30": 0.533,
+      "runs": 16,
+      "pass_rate_30": 0.562,
       "mean_score_30": 0.99,
-      "median_seconds_30": 187.6,
+      "median_seconds_30": 189.6,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 180.9,
+        "wall_seconds": 228.4,
         "tokens": {
-          "input": 23843,
-          "cache_read": 332544,
+          "input": 51636,
+          "cache_read": 321408,
           "cache_write": 0,
-          "output": 9277,
-          "reasoning": 4316
+          "output": 11778,
+          "reasoning": 4564
         },
-        "api_cost_usd": 0.010348,
+        "api_cost_usd": 0.014267,
         "limits": {
           "before": {
-            "five_hour": 0.16,
-            "seven_day": 0.02
+            "five_hour": 0.14,
+            "seven_day": 0.23
           },
           "after": {
-            "five_hour": 0.16,
-            "seven_day": 0.02
+            "five_hour": 0.14,
+            "seven_day": 0.23
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -7789,6 +7927,29 @@
           "plan": "ChatGPT",
           "tokens": 365664,
           "output": 9277
+        },
+        {
+          "date": "2026-11-30",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 228.4,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.14,
+              "seven_day": 0.23
+            },
+            "after": {
+              "five_hour": 0.14,
+              "seven_day": 0.23
+            }
+          },
+          "api_cost_usd": 0.014267,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 384822,
+          "output": 11778
         }
       ]
     },
@@ -7802,29 +7963,29 @@
       "retired": null,
       "until": null,
       "first": "2026-11-22",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "Gemini API",
       "effort": "medium",
-      "runs": 8,
-      "pass_rate_30": 0.375,
+      "runs": 9,
+      "pass_rate_30": 0.333,
       "mean_score_30": 0.996,
-      "median_seconds_30": 288.9,
+      "median_seconds_30": 285.1,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": false,
         "score": 0.994,
         "hidden_passed": 156,
         "hidden_total": 157,
-        "wall_seconds": 365.3,
+        "wall_seconds": 276.7,
         "tokens": {
-          "input": 60640,
-          "cache_read": 282386,
+          "input": 73162,
+          "cache_read": 236311,
           "cache_write": 0,
-          "output": 34690,
-          "reasoning": 22338
+          "output": 31109,
+          "reasoning": 17974
         },
-        "api_cost_usd": 0.744628,
+        "api_cost_usd": 0.721568,
         "limits": {
           "before": null,
           "after": null
@@ -7997,6 +8158,23 @@
             "by": "claude-opus-5-5",
             "note": "The day-of-week `N/S` case built its list with `range(val % 7, 7)`, which stops at 6, so `1/3` became only Monday and Thursday. The spec says `N/S` lists N up to the field's maximum, and day of week goes up to 7, so `1/3` is 1, 4 and 7 and includes Sunday."
           }
+        },
+        {
+          "date": "2026-11-30",
+          "passed": false,
+          "score": 0.994,
+          "wall_seconds": 276.7,
+          "over_limit": false,
+          "limits": {
+            "before": null,
+            "after": null
+          },
+          "api_cost_usd": 0.721568,
+          "turns": 1,
+          "harness_version": "1.5.20",
+          "plan": "Gemini API",
+          "tokens": 340582,
+          "output": 31109
         }
       ]
     },
@@ -8010,29 +8188,29 @@
       "retired": null,
       "until": null,
       "first": "2026-10-21",
-      "last": "2026-11-29",
+      "last": "2026-11-30",
       "plan": "OpenCode Go",
       "effort": "default",
-      "runs": 33,
+      "runs": 34,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
       "median_seconds_30": 750.7,
       "latest": {
-        "date": "2026-11-29",
-        "seed": "2026-11-29",
+        "date": "2026-11-30",
+        "seed": "2026-11-30",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 1200.1,
+        "wall_seconds": 707.1,
         "tokens": {
-          "input": 76674,
-          "cache_read": 1231488,
+          "input": 83500,
+          "cache_read": 1381120,
           "cache_write": 0,
-          "output": 11385,
-          "reasoning": 53947
+          "output": 16909,
+          "reasoning": 51945
         },
-        "api_cost_usd": 0.054395,
+        "api_cost_usd": 0.057981,
         "limits": {
           "before": {
             "five_hour": 0.0,
@@ -8041,7 +8219,7 @@
           },
           "after": {
             "five_hour": 0.0,
-            "seven_day": 0.01,
+            "seven_day": 0.0,
             "monthly": 0.01
           }
         },
@@ -8872,6 +9050,31 @@
           "plan": "OpenCode Go",
           "tokens": 1319547,
           "output": 11385
+        },
+        {
+          "date": "2026-11-30",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 707.1,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.0,
+              "seven_day": 0.0,
+              "monthly": 0.01
+            },
+            "after": {
+              "five_hour": 0.0,
+              "seven_day": 0.0,
+              "monthly": 0.01
+            }
+          },
+          "api_cost_usd": 0.057981,
+          "turns": 26,
+          "harness_version": "opencode v2.1.1",
+          "plan": "OpenCode Go",
+          "tokens": 1481529,
+          "output": 16909
         }
       ]
     }

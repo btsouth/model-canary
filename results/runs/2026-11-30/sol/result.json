@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-30",
+  "started_at": "2026-11-30T11:04:15+00:00",
+  "model_key": "sol",
+  "harness": "codex",
+  "model": "gpt-6.1-sol",
+  "plan": "ChatGPT",
+  "effort": "medium",
+  "task_version": 3,
+  "seed": "2026-11-30",
+  "variant": {
+    "split": "split",
+    "tie": "earlier",
+    "sep": "|",
+    "quote": "\"",
+    "rounding": "half_even",
+    "who": "account",
+    "symbol": "\u00a3",
+    "schedule": {
+      "rule": "or",
+      "wrap": true,
+      "years": 10
+    },
+    "units": "dhms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 142.7,
+  "tokens": {
+    "input": 35067,
+    "cache_read": 160896,
+    "cache_write": 0,
+    "output": 5842,
+    "reasoning": 1115
+  },
+  "api_cost_usd": 0.144644,
+  "turns": null,
+  "limits": {
+    "before": {
+      "five_hour": 0.02,
+      "seven_day": 0.21
+    },
+    "after": {
+      "five_hour": 0.03,
+      "seven_day": 0.21
+    }
+  },
+  "harness_version": "codex-cli 0.170.0",
+  "over_limit": false,
+  "visible_tests_pass": true,
+  "hidden_passed": 157,
+  "hidden_total": 157,
+  "hidden_failed": [],
+  "score": 1.0,
+  "passed": true,
+  "tests_tampered": false,
+  "diff_lines": 210,
+  "infra_error": false,
+  "harness_seen": []
+}

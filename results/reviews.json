@@ -354,5 +354,33 @@
       "by": "claude-opus-5-5",
       "note": "The day-of-week `N/S` case built its list with `range(val % 7, 7)`, which stops at 6, so `1/3` became only Monday and Thursday. The spec says `N/S` lists N up to the field's maximum, and day of week goes up to 7, so `1/3` is 1, 4 and 7 and includes Sunday."
     }
+  },
+  "2026-11-30": {
+    "luna": {
+      "cause": "model",
+      "checked": "2026-12-01",
+      "by": "claude-opus-5-5",
+      "note": "Built the day names from `calendar.day_abbr`, which starts at Monday, so `SUN` became 6 and `MON` became 0, making every day name one day early. The spec numbers day of week with 0 as Sunday. The code also accepted `L` only as the entire day-of-month field and raised `ValueError` for lists like `L,10`, though the spec makes `L` an ordinary item in a comma-separated list."
+    },
+    "neon": {
+      "cause": "model",
+      "checked": "2026-12-01",
+      "by": "claude-opus-5-5",
+      "note": "Read `1/3` in the day-of-week field as Monday and Thursday because the code steps over `range(n % 7, 7)`, which stops at 6. The spec says `N/S` runs up to the field's maximum, and day of week goes up to 7, so `1/3` also includes 7, which is Sunday."
+    }
+  },
+  "2026-12-01": {
+    "sonnet": {
+      "cause": "model",
+      "checked": "2026-12-01",
+      "by": "claude-opus-5-5",
+      "note": "Accepted `L/2` in the day-of-month field by parsing the `/2` step and then ignoring it, so `L/2` acted like `L`. The spec allows `/S` only after `*`, `N` or `A-B`, and `L` is a separate item with no step form, so anything else must raise `ValueError`."
+    },
+    "neon": {
+      "cause": "model",
+      "checked": "2026-12-01",
+      "by": "claude-opus-5-5",
+      "note": "Read `1/3` in the day-of-week field as Monday and Thursday only, because the code stops the `N/S` list at 6. The spec says `N/S` runs up to the field's maximum, and day of week goes up to 7, so the list is 1, 4 and 7 and Sunday counts too."
+    }
   }
 }

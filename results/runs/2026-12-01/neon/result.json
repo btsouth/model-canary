@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "started_at": "2026-12-01T11:23:48+00:00",
+  "model_key": "neon",
+  "harness": "antigravity",
+  "model": "gemini-4-neon",
+  "plan": "Gemini API",
+  "effort": "medium",
+  "task_version": 3,
+  "seed": "2026-12-01",
+  "variant": {
+    "split": "split",
+    "tie": "later",
+    "sep": ";",
+    "quote": "'",
+    "rounding": "half_up",
+    "who": "member",
+    "symbol": "$",
+    "schedule": {
+      "rule": "or",
+      "wrap": true,
+      "years": 50
+    },
+    "units": "wdhms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 321.0,
+  "tokens": {
+    "input": 91041,
+    "cache_read": 296884,
+    "cache_write": 0,
+    "output": 34420,
+    "reasoning": 20319
+  },
+  "api_cost_usd": 0.833956,
+  "turns": 1,
+  "limits": {
+    "before": null,
+    "after": null
+  },
+  "harness_version": "1.5.21",
+  "over_limit": false,
+  "visible_tests_pass": true,
+  "hidden_passed": 156,
+  "hidden_total": 157,
+  "hidden_failed": [
+    "next_dow_step_wraps_seven"
+  ],
+  "score": 0.994,
+  "passed": false,
+  "tests_tampered": false,
+  "diff_lines": 451,
+  "infra_error": false,
+  "harness_seen": []
+}

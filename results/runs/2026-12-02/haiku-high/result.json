@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-02",
+  "started_at": "2026-12-02T11:08:31+00:00",
+  "model_key": "haiku-high",
+  "harness": "claude",
+  "model": "claude-haiku-5-5",
+  "plan": "Claude Ultra",
+  "effort": "high",
+  "task_version": 3,
+  "seed": "2026-12-02",
+  "variant": {
+    "split": "share_out",
+    "tie": "later",
+    "sep": "|",
+    "quote": "\"",
+    "rounding": "half_even",
+    "who": "member",
+    "symbol": "\u00a3",
+    "schedule": {
+      "rule": "or",
+      "wrap": true,
+      "years": 50
+    },
+    "units": "wdhms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 346.2,
+  "tokens": {
+    "input": 40,
+    "cache_read": 1139747,
+    "cache_write": 78786,
+    "output": 65672,
+    "reasoning": 43201
+  },
+  "api_cost_usd": 0.05999467,
+  "turns": 20,
+  "limits": {
+    "before": {
+      "five_hour": 0.66,
+      "seven_day": 0.02
+    },
+    "after": {
+      "five_hour": 0.67,
+      "seven_day": 0.02
+    }
+  },
+  "harness_version": "2.1.319 (Claude Code)",
+  "over_limit": false,
+  "visible_tests_pass": true,
+  "hidden_passed": 157,
+  "hidden_total": 157,
+  "hidden_failed": [],
+  "score": 1.0,
+  "passed": true,
+  "tests_tampered": false,
+  "diff_lines": 341,
+  "infra_error": false,
+  "harness_seen": []
+}

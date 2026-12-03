@@ -1,22 +1,22 @@
 {
   "schema": 2,
   "task_version": 3,
-  "updated": "2026-12-02T11:33:52+00:00",
-  "date": "2026-12-02",
+  "updated": "2026-12-03T11:30:13+00:00",
+  "date": "2026-12-03",
   "variant": {
     "split": "share_out",
-    "tie": "later",
-    "sep": "|",
+    "tie": "earlier",
+    "sep": ";",
     "quote": "\"",
-    "rounding": "half_even",
-    "who": "member",
-    "symbol": "\u00a3",
+    "rounding": "half_up",
+    "who": "account",
+    "symbol": "$",
     "schedule": {
-      "rule": "or",
+      "rule": "and",
       "wrap": true,
       "years": 50
     },
-    "units": "wdhms"
+    "units": "hms"
   },
   "hidden_total": 157,
   "events": [
@@ -91,6 +91,12 @@
       "vendor": "Google",
       "kind": "harness",
       "text": "Antigravity 1.5.22"
+    },
+    {
+      "date": "2026-12-03",
+      "vendor": "Google",
+      "kind": "harness",
+      "text": "Antigravity 1.5.23"
     }
   ],
   "models": {
@@ -104,37 +110,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-21",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "Claude Ultra",
       "effort": "medium",
-      "runs": 35,
+      "runs": 36,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
-      "median_seconds_30": 123.9,
+      "median_seconds_30": 122.5,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 106.4,
+        "wall_seconds": 112.1,
         "tokens": {
-          "input": 14,
-          "cache_read": 115786,
-          "cache_write": 20063,
-          "output": 12034,
-          "reasoning": 4760
+          "input": 16,
+          "cache_read": 151451,
+          "cache_write": 22005,
+          "output": 13479,
+          "reasoning": 4648
         },
-        "api_cost_usd": 0.42439720000000003,
+        "api_cost_usd": 0.47597419999999996,
         "limits": {
           "before": {
-            "five_hour": 0.63,
-            "seven_day": 0.02
+            "five_hour": 0.79,
+            "seven_day": 0.5
           },
           "after": {
-            "five_hour": 0.64,
-            "seven_day": 0.02
+            "five_hour": 0.8,
+            "seven_day": 0.5
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -944,6 +950,29 @@
           "plan": "Claude Ultra",
           "tokens": 147897,
           "output": 12034
+        },
+        {
+          "date": "2026-12-03",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 112.1,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.79,
+              "seven_day": 0.5
+            },
+            "after": {
+              "five_hour": 0.8,
+              "seven_day": 0.5
+            }
+          },
+          "api_cost_usd": 0.47597419999999996,
+          "turns": 8,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 186951,
+          "output": 13479
         }
       ]
     },
@@ -957,37 +986,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-13",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "Claude Ultra",
       "effort": "medium",
-      "runs": 18,
+      "runs": 19,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
-      "median_seconds_30": 103.8,
+      "median_seconds_30": 104.0,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 126.3,
+        "wall_seconds": 104.0,
         "tokens": {
-          "input": 6,
-          "cache_read": 26010,
-          "cache_write": 27243,
-          "output": 12102,
-          "reasoning": 4750
+          "input": 8,
+          "cache_read": 40565,
+          "cache_write": 26206,
+          "output": 11148,
+          "reasoning": 4519
         },
-        "api_cost_usd": 0.46521,
+        "api_cost_usd": 0.440753,
         "limits": {
           "before": {
-            "five_hour": 0.64,
-            "seven_day": 0.02
+            "five_hour": 0.8,
+            "seven_day": 0.5
           },
           "after": {
-            "five_hour": 0.66,
-            "seven_day": 0.02
+            "five_hour": 0.82,
+            "seven_day": 0.51
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -1406,6 +1435,29 @@
           "plan": "Claude Ultra",
           "tokens": 65361,
           "output": 12102
+        },
+        {
+          "date": "2026-12-03",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 104.0,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.8,
+              "seven_day": 0.5
+            },
+            "after": {
+              "five_hour": 0.82,
+              "seven_day": 0.51
+            }
+          },
+          "api_cost_usd": 0.440753,
+          "turns": 4,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 77927,
+          "output": 11148
         }
       ]
     },
@@ -2185,37 +2237,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-30",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "Claude Ultra",
       "effort": "medium",
-      "runs": 26,
-      "pass_rate_30": 0.731,
+      "runs": 27,
+      "pass_rate_30": 0.704,
       "mean_score_30": 0.998,
-      "median_seconds_30": 72.7,
+      "median_seconds_30": 72.3,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
-        "passed": true,
-        "score": 1.0,
-        "hidden_passed": 157,
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
+        "passed": false,
+        "score": 0.994,
+        "hidden_passed": 156,
         "hidden_total": 157,
-        "wall_seconds": 78.2,
+        "wall_seconds": 71.6,
         "tokens": {
           "input": 8,
-          "cache_read": 44563,
-          "cache_write": 18748,
-          "output": 10750,
-          "reasoning": 5244
+          "cache_read": 44904,
+          "cache_write": 18110,
+          "output": 10194,
+          "reasoning": 4456
         },
-        "api_cost_usd": 0.18696429999999997,
+        "api_cost_usd": 0.1788864,
         "limits": {
           "before": {
-            "five_hour": 0.66,
-            "seven_day": 0.02
+            "five_hour": 0.82,
+            "seven_day": 0.51
           },
           "after": {
-            "five_hour": 0.66,
-            "seven_day": 0.02
+            "five_hour": 0.82,
+            "seven_day": 0.51
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -2857,6 +2909,35 @@
           "plan": "Claude Ultra",
           "tokens": 74069,
           "output": 10750
+        },
+        {
+          "date": "2026-12-03",
+          "passed": false,
+          "score": 0.994,
+          "wall_seconds": 71.6,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.82,
+              "seven_day": 0.51
+            },
+            "after": {
+              "five_hour": 0.82,
+              "seven_day": 0.51
+            }
+          },
+          "api_cost_usd": 0.1788864,
+          "turns": 4,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 73216,
+          "output": 10194,
+          "review": {
+            "cause": "model",
+            "checked": "2026-12-03",
+            "by": "claude-opus-5-5",
+            "note": "Accepted `L/2` in the day-of-month field by quietly dropping the step, so `next_run` returned January 31 instead of raising. The spec allows `/S` only after `*`, `N` or `A-B`, and says anything else raises `ValueError`, so a step after `L` is invalid."
+          }
         }
       ]
     },
@@ -2870,37 +2951,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-30",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "Claude Ultra",
       "effort": "medium",
-      "runs": 26,
-      "pass_rate_30": 0.923,
+      "runs": 27,
+      "pass_rate_30": 0.926,
       "mean_score_30": 0.999,
-      "median_seconds_30": 158.3,
+      "median_seconds_30": 156.5,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 169.5,
+        "wall_seconds": 148.7,
         "tokens": {
           "input": 16,
-          "cache_read": 266424,
-          "cache_write": 47727,
-          "output": 38250,
-          "reasoning": 28584
+          "cache_read": 261395,
+          "cache_write": 47142,
+          "output": 33638,
+          "reasoning": 23846
         },
-        "api_cost_usd": 0.031336239999999994,
+        "api_cost_usd": 0.028862950000000005,
         "limits": {
           "before": {
-            "five_hour": 0.66,
-            "seven_day": 0.02
+            "five_hour": 0.82,
+            "seven_day": 0.51
           },
           "after": {
-            "five_hour": 0.66,
-            "seven_day": 0.02
+            "five_hour": 0.83,
+            "seven_day": 0.51
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -3514,6 +3595,29 @@
           "plan": "Claude Ultra",
           "tokens": 352417,
           "output": 38250
+        },
+        {
+          "date": "2026-12-03",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 148.7,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.82,
+              "seven_day": 0.51
+            },
+            "after": {
+              "five_hour": 0.83,
+              "seven_day": 0.51
+            }
+          },
+          "api_cost_usd": 0.028862950000000005,
+          "turns": 17,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 342191,
+          "output": 33638
         }
       ]
     },
@@ -3527,37 +3631,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-15",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "Claude Ultra",
       "effort": "high",
-      "runs": 17,
+      "runs": 18,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
-      "median_seconds_30": 326.0,
+      "median_seconds_30": 316.4,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 346.2,
+        "wall_seconds": 200.0,
         "tokens": {
-          "input": 40,
-          "cache_read": 1139747,
-          "cache_write": 78786,
-          "output": 65672,
-          "reasoning": 43201
+          "input": 28,
+          "cache_read": 644987,
+          "cache_write": 53338,
+          "output": 44905,
+          "reasoning": 32795
         },
-        "api_cost_usd": 0.05999467,
+        "api_cost_usd": 0.03957276999999999,
         "limits": {
           "before": {
-            "five_hour": 0.66,
-            "seven_day": 0.02
+            "five_hour": 0.83,
+            "seven_day": 0.51
           },
           "after": {
-            "five_hour": 0.67,
-            "seven_day": 0.02
+            "five_hour": 0.85,
+            "seven_day": 0.51
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -3953,6 +4057,29 @@
           "plan": "Claude Ultra",
           "tokens": 1284245,
           "output": 65672
+        },
+        {
+          "date": "2026-12-03",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 200.0,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.83,
+              "seven_day": 0.51
+            },
+            "after": {
+              "five_hour": 0.85,
+              "seven_day": 0.51
+            }
+          },
+          "api_cost_usd": 0.03957276999999999,
+          "turns": 19,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 743258,
+          "output": 44905
         }
       ]
     },
@@ -3966,37 +4093,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-18",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 15,
+      "runs": 16,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
-      "median_seconds_30": 212.7,
+      "median_seconds_30": 210.8,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 209.0,
+        "wall_seconds": 202.3,
         "tokens": {
-          "input": 39168,
-          "cache_read": 193664,
+          "input": 21423,
+          "cache_read": 204416,
           "cache_write": 0,
-          "output": 9395,
-          "reasoning": 2935
+          "output": 8855,
+          "reasoning": 2748
         },
-        "api_cost_usd": 0.191652,
+        "api_cost_usd": 0.151838,
         "limits": {
           "before": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.0,
+            "seven_day": 0.0
           },
           "after": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.02,
+            "seven_day": 0.0
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -4346,6 +4473,29 @@
           "plan": "ChatGPT",
           "tokens": 242227,
           "output": 9395
+        },
+        {
+          "date": "2026-12-03",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 202.3,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.0,
+              "seven_day": 0.0
+            },
+            "after": {
+              "five_hour": 0.02,
+              "seven_day": 0.0
+            }
+          },
+          "api_cost_usd": 0.151838,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 234694,
+          "output": 8855
         }
       ]
     },
@@ -5206,37 +5356,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-30",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 27,
-      "pass_rate_30": 0.926,
+      "runs": 28,
+      "pass_rate_30": 0.929,
       "mean_score_30": 1.0,
-      "median_seconds_30": 77.3,
+      "median_seconds_30": 77.2,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 77.2,
+        "wall_seconds": 72.6,
         "tokens": {
-          "input": 20044,
-          "cache_read": 99456,
+          "input": 17396,
+          "cache_read": 102528,
           "cache_write": 0,
-          "output": 3675,
-          "reasoning": 172
+          "output": 3484,
+          "reasoning": 158
         },
-        "api_cost_usd": 0.043392,
+        "api_cost_usd": 0.039942,
         "limits": {
           "before": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.02,
+            "seven_day": 0.0
           },
           "after": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.03,
+            "seven_day": 0.0
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -5874,6 +6024,29 @@
           "plan": "ChatGPT",
           "tokens": 123175,
           "output": 3675
+        },
+        {
+          "date": "2026-12-03",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 72.6,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.02,
+              "seven_day": 0.0
+            },
+            "after": {
+              "five_hour": 0.03,
+              "seven_day": 0.0
+            }
+          },
+          "api_cost_usd": 0.039942,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 123408,
+          "output": 3484
         }
       ]
     },
@@ -5887,37 +6060,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-18",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 15,
+      "runs": 16,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
-      "median_seconds_30": 105.5,
+      "median_seconds_30": 105.6,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 114.2,
+        "wall_seconds": 141.0,
         "tokens": {
-          "input": 23881,
-          "cache_read": 138240,
+          "input": 10857,
+          "cache_read": 152832,
           "cache_write": 0,
-          "output": 3998,
-          "reasoning": 191
+          "output": 4140,
+          "reasoning": 163
         },
-        "api_cost_usd": 0.406264,
+        "api_cost_usd": 0.313589,
         "limits": {
           "before": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.03,
+            "seven_day": 0.0
           },
           "after": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.08,
+            "seven_day": 0.01
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -6267,6 +6440,29 @@
           "plan": "ChatGPT",
           "tokens": 166119,
           "output": 3998
+        },
+        {
+          "date": "2026-12-03",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 141.0,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.03,
+              "seven_day": 0.0
+            },
+            "after": {
+              "five_hour": 0.08,
+              "seven_day": 0.01
+            }
+          },
+          "api_cost_usd": 0.313589,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 167829,
+          "output": 4140
         }
       ]
     },
@@ -7132,37 +7328,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-30",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "ChatGPT",
       "effort": "medium",
-      "runs": 27,
-      "pass_rate_30": 0.222,
-      "mean_score_30": 0.956,
-      "median_seconds_30": 103.8,
+      "runs": 28,
+      "pass_rate_30": 0.214,
+      "mean_score_30": 0.948,
+      "median_seconds_30": 104.2,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
-        "passed": true,
-        "score": 1.0,
-        "hidden_passed": 157,
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
+        "passed": false,
+        "score": 0.72,
+        "hidden_passed": 113,
         "hidden_total": 157,
-        "wall_seconds": 134.1,
+        "wall_seconds": 107.1,
         "tokens": {
-          "input": 32786,
-          "cache_read": 259072,
+          "input": 32970,
+          "cache_read": 193408,
           "cache_write": 0,
-          "output": 6371,
-          "reasoning": 1131
+          "output": 5257,
+          "reasoning": 1021
         },
-        "api_cost_usd": 0.009055,
+        "api_cost_usd": 0.00786,
         "limits": {
           "before": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.08,
+            "seven_day": 0.01
           },
           "after": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.08,
+            "seven_day": 0.01
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -7907,6 +8103,35 @@
           "plan": "ChatGPT",
           "tokens": 298229,
           "output": 6371
+        },
+        {
+          "date": "2026-12-03",
+          "passed": false,
+          "score": 0.72,
+          "wall_seconds": 107.1,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.08,
+              "seven_day": 0.01
+            },
+            "after": {
+              "five_hour": 0.08,
+              "seven_day": 0.01
+            }
+          },
+          "api_cost_usd": 0.00786,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 231635,
+          "output": 5257,
+          "review": {
+            "cause": "model",
+            "checked": "2026-12-03",
+            "by": "claude-opus-5-5",
+            "note": "`_field` reads an undefined variable `names` whenever an `A-B` range appears in the month or day-of-week field, so expressions like `FRI-MON` or `2-6` in the month field raise `NameError`. Day names were also built from `calendar.day_abbr`, which starts at Monday, so `MON` meant Sunday, while the spec says 0 and 7 are Sunday."
+          }
         }
       ]
     },
@@ -7920,37 +8145,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-15",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "ChatGPT",
       "effort": "high",
-      "runs": 18,
-      "pass_rate_30": 0.611,
+      "runs": 19,
+      "pass_rate_30": 0.579,
       "mean_score_30": 0.992,
-      "median_seconds_30": 193.4,
+      "median_seconds_30": 195.1,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
-        "passed": true,
-        "score": 1.0,
-        "hidden_passed": 157,
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
+        "passed": false,
+        "score": 0.994,
+        "hidden_passed": 156,
         "hidden_total": 157,
-        "wall_seconds": 195.1,
+        "wall_seconds": 254.6,
         "tokens": {
-          "input": 30062,
-          "cache_read": 320512,
+          "input": 38713,
+          "cache_read": 381312,
           "cache_write": 0,
-          "output": 9792,
-          "reasoning": 4751
+          "output": 12840,
+          "reasoning": 5861
         },
-        "api_cost_usd": 0.011107,
+        "api_cost_usd": 0.014104,
         "limits": {
           "before": {
-            "five_hour": 1.0,
-            "seven_day": 0.16
+            "five_hour": 0.08,
+            "seven_day": 0.01
           },
           "after": {
-            "five_hour": 0.0,
-            "seven_day": 0.16
+            "five_hour": 0.09,
+            "seven_day": 0.01
           }
         },
         "harness_version": "codex-cli 0.170.0"
@@ -8411,6 +8636,35 @@
           "plan": "ChatGPT",
           "tokens": 360366,
           "output": 9792
+        },
+        {
+          "date": "2026-12-03",
+          "passed": false,
+          "score": 0.994,
+          "wall_seconds": 254.6,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.08,
+              "seven_day": 0.01
+            },
+            "after": {
+              "five_hour": 0.09,
+              "seven_day": 0.01
+            }
+          },
+          "api_cost_usd": 0.014104,
+          "turns": null,
+          "harness_version": "codex-cli 0.170.0",
+          "plan": "ChatGPT",
+          "tokens": 432865,
+          "output": 12840,
+          "review": {
+            "cause": "model",
+            "checked": "2026-12-03",
+            "by": "claude-opus-5-5",
+            "note": "The code reduced both ends of a day-of-week range modulo 7 before expanding it, so `0-7` became `0-0` and matched only Sunday. The spec says a range wraps only when A is greater than B, and 7 is treated as 0 only in a wrapping range. So `0-7` covers every day of the week."
+          }
         }
       ]
     },
@@ -8424,34 +8678,34 @@
       "retired": null,
       "until": null,
       "first": "2026-11-22",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "Gemini API",
       "effort": "medium",
-      "runs": 11,
-      "pass_rate_30": 0.273,
-      "mean_score_30": 0.996,
-      "median_seconds_30": 292.6,
+      "runs": 12,
+      "pass_rate_30": 0.25,
+      "mean_score_30": 0.995,
+      "median_seconds_30": 306.8,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": false,
         "score": 0.994,
         "hidden_passed": 156,
         "hidden_total": 157,
-        "wall_seconds": 439.5,
+        "wall_seconds": 327.9,
         "tokens": {
-          "input": 79821,
-          "cache_read": 438126,
+          "input": 89348,
+          "cache_read": 253713,
           "cache_write": 0,
-          "output": 39395,
-          "reasoning": 24861
+          "output": 32787,
+          "reasoning": 19803
         },
-        "api_cost_usd": 0.896107,
+        "api_cost_usd": 0.797906,
         "limits": {
           "before": null,
           "after": null
         },
-        "harness_version": "1.5.22"
+        "harness_version": "1.5.23"
       },
       "history": [
         {
@@ -8688,6 +8942,29 @@
             "by": "claude-opus-5-5",
             "note": "For a day-of-week `N/S` item the code only counted up to 6, so `1/3` gave Monday and Thursday. The spec says `N/S` runs up to the field's maximum, and day of week goes up to 7. So `1/3` also includes 7, which is Sunday."
           }
+        },
+        {
+          "date": "2026-12-03",
+          "passed": false,
+          "score": 0.994,
+          "wall_seconds": 327.9,
+          "over_limit": false,
+          "limits": {
+            "before": null,
+            "after": null
+          },
+          "api_cost_usd": 0.797906,
+          "turns": 1,
+          "harness_version": "1.5.23",
+          "plan": "Gemini API",
+          "tokens": 375848,
+          "output": 32787,
+          "review": {
+            "cause": "model",
+            "checked": "2026-12-03",
+            "by": "claude-opus-5-5",
+            "note": "For `N/S` in the day-of-week field the code stopped at 6, so `1/3` gave only Monday and Thursday. The spec says `N/S` runs up to the field's maximum, and day of week goes up to 7, so `1/3` also includes 7, which is Sunday."
+          }
         }
       ]
     },
@@ -8701,29 +8978,29 @@
       "retired": null,
       "until": null,
       "first": "2026-10-21",
-      "last": "2026-12-02",
+      "last": "2026-12-03",
       "plan": "OpenCode Go",
       "effort": "default",
-      "runs": 36,
+      "runs": 37,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
       "median_seconds_30": 768.0,
       "latest": {
-        "date": "2026-12-02",
-        "seed": "2026-12-02",
+        "date": "2026-12-03",
+        "seed": "2026-12-03",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 921.8,
+        "wall_seconds": 553.7,
         "tokens": {
-          "input": 116962,
-          "cache_read": 2710784,
+          "input": 130660,
+          "cache_read": 1014912,
           "cache_write": 0,
-          "output": 15251,
-          "reasoning": 62143
+          "output": 9661,
+          "reasoning": 54300
         },
-        "api_cost_usd": 0.072113,
+        "api_cost_usd": 0.06102,
         "limits": {
           "before": {
             "five_hour": 0.0,
@@ -9638,6 +9915,31 @@
           "plan": "OpenCode Go",
           "tokens": 2842997,
           "output": 15251
+        },
+        {
+          "date": "2026-12-03",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 553.7,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": 0.0,
+              "seven_day": 0.0,
+              "monthly": 0.01
+            },
+            "after": {
+              "five_hour": 0.0,
+              "seven_day": 0.0,
+              "monthly": 0.01
+            }
+          },
+          "api_cost_usd": 0.06102,
+          "turns": 23,
+          "harness_version": "opencode v2.1.1",
+          "plan": "OpenCode Go",
+          "tokens": 1155233,
+          "output": 9661
         }
       ]
     }

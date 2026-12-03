@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "started_at": "2026-12-03T11:02:44+00:00",
+  "model_key": "fable52",
+  "harness": "claude",
+  "model": "claude-fable-5-2",
+  "plan": "Claude Ultra",
+  "effort": "medium",
+  "task_version": 3,
+  "seed": "2026-12-03",
+  "variant": {
+    "split": "share_out",
+    "tie": "earlier",
+    "sep": ";",
+    "quote": "\"",
+    "rounding": "half_up",
+    "who": "account",
+    "symbol": "$",
+    "schedule": {
+      "rule": "and",
+      "wrap": true,
+      "years": 50
+    },
+    "units": "hms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 104.0,
+  "tokens": {
+    "input": 8,
+    "cache_read": 40565,
+    "cache_write": 26206,
+    "output": 11148,
+    "reasoning": 4519
+  },
+  "api_cost_usd": 0.440753,
+  "turns": 4,
+  "limits": {
+    "before": {
+      "five_hour": 0.8,
+      "seven_day": 0.5
+    },
+    "after": {
+      "five_hour": 0.82,
+      "seven_day": 0.51
+    }
+  },
+  "harness_version": "2.1.319 (Claude Code)",
+  "over_limit": false,
+  "visible_tests_pass": true,
+  "hidden_passed": 157,
+  "hidden_total": 157,
+  "hidden_failed": [],
+  "score": 1.0,
+  "passed": true,
+  "tests_tampered": false,
+  "diff_lines": 254,
+  "infra_error": false,
+  "harness_seen": []
+}

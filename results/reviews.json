@@ -416,5 +416,31 @@
       "by": "claude-opus-5-5",
       "note": "For `N/S` in the day-of-week field the code stopped at 6, so `1/3` gave only Monday and Thursday. The spec says `N/S` runs up to the field's maximum, and day of week goes up to 7, so `1/3` also includes 7, which is Sunday."
     }
+  },
+  "2026-12-04": {
+    "sonnet": {
+      "cause": "model",
+      "checked": "2026-12-04",
+      "by": "claude-opus-5-5",
+      "note": "Accepted `L/2` in the day-of-month field by quietly dropping the step after an `L` base, so `next_run` returned the last day of the month. The spec allows `/S` only after `*`, `N` or `A-B`, and lists `L` as a separate item with no step form, so anything else such as `L/2` must raise `ValueError`."
+    },
+    "luna": {
+      "cause": "model",
+      "checked": "2026-12-04",
+      "by": "claude-opus-5-5",
+      "note": "When the day-of-week field had an `NL` or `N#K` item, `_day_allowed` checked only those special items and ignored plain values, so `0-1/4,5L,2-7` matched only last Fridays. The parser also rejected `JUL` because it ends in `L` and rejected `L` used as a list item such as `L,L,L`, and `matches` could return `None` instead of `False`. The spec says a field is a list of items that each add allowed values, and it allows `L` as an item in the day-of-month field."
+    },
+    "luna-high": {
+      "cause": "model",
+      "checked": "2026-12-04",
+      "by": "claude-opus-5-5",
+      "note": "The parser rejects any item that contains the letter `L` before it checks for names, so the month name `JUL` raises `ValueError` as if it were a misplaced `L` item. The spec lists `JAN` to `DEC` as valid month names, and `L` is special only as a whole day-of-month item or in the `NL` day-of-week form."
+    },
+    "neon": {
+      "cause": "model",
+      "checked": "2026-12-04",
+      "by": "claude-opus-5-5",
+      "note": "Read `1/3` in the day-of-week field as only Monday and Thursday, because the code stops the `N/S` list at 6 with `range(val, 7)`. The spec says `N/S` runs up to the field's maximum, and day of week goes up to 7, so the list is 1, 4 and 7, which includes Sunday."
+    }
   }
 }

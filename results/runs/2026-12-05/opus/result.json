@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-05",
+  "started_at": "2026-12-05T11:00:47+00:00",
+  "model_key": "opus",
+  "harness": "claude",
+  "model": "claude-opus-5-5",
+  "plan": "Claude Ultra",
+  "effort": "medium",
+  "task_version": 3,
+  "seed": "2026-12-05",
+  "variant": {
+    "split": "apportion",
+    "tie": "later",
+    "sep": ",",
+    "quote": "'",
+    "rounding": "half_up",
+    "who": "client",
+    "symbol": "\u00a3",
+    "schedule": {
+      "rule": "and",
+      "wrap": false,
+      "years": 50
+    },
+    "units": "wdhms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 112.2,
+  "tokens": {
+    "input": 16,
+    "cache_read": 142968,
+    "cache_write": 20813,
+    "output": 12650,
+    "reasoning": 4909
+  },
+  "api_cost_usd": 0.4481616,
+  "turns": 8,
+  "limits": {
+    "before": {
+      "five_hour": 0,
+      "seven_day": 0.94
+    },
+    "after": {
+      "five_hour": 0.01,
+      "seven_day": 0.94
+    }
+  },
+  "harness_version": "2.1.319 (Claude Code)",
+  "over_limit": false,
+  "visible_tests_pass": true,
+  "hidden_passed": 157,
+  "hidden_total": 157,
+  "hidden_failed": [],
+  "score": 1.0,
+  "passed": true,
+  "tests_tampered": false,
+  "diff_lines": 327,
+  "infra_error": false,
+  "harness_seen": []
+}

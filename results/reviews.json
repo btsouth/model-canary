@@ -442,5 +442,19 @@
       "by": "claude-opus-5-5",
       "note": "Read `1/3` in the day-of-week field as only Monday and Thursday, because the code stops the `N/S` list at 6 with `range(val, 7)`. The spec says `N/S` runs up to the field's maximum, and day of week goes up to 7, so the list is 1, 4 and 7, which includes Sunday."
     }
+  },
+  "2026-12-05": {
+    "sonnet": {
+      "cause": "model",
+      "checked": "2026-12-05",
+      "by": "claude-opus-5-5",
+      "note": "The parser accepted a step on `L` and read `L/2` as plain `L`, so `next_run` returned January 31 instead of raising `ValueError`. The spec allows `/S` only after `*`, `N` or `A-B`, and `L` is listed separately after that rule, so `L/2` is invalid."
+    },
+    "luna": {
+      "cause": "model",
+      "checked": "2026-12-05",
+      "by": "claude-opus-5-5",
+      "note": "Day names were off by one because `_DAYS` was built from `calendar.day_abbr`, which starts at Monday, so `MON` became 0 (Sunday) and `SUN` became 6 (Saturday). The spec numbers day of week with 0 and 7 as Sunday, so `MON` must be 1 and `SUN` must be 0."
+    }
   }
 }

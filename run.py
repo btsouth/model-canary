@@ -476,11 +476,13 @@ def run_antigravity(spec, workdir):
 
 
 WEB_TOOLS = {"webfetch", "websearch", "web_fetch", "web_search", "read_url", "execute_url", "download_url"}
-NETWORK = re.compile(r"\b(curl|wget)\b|https?://|urllib|http\.client|requests\.(get|post)")
+SHELL_TOOLS = {"bash", "shell", "command_execution", "run_command", "execute"}
+NETWORK = re.compile(r"\b(curl|wget)\b|https?://|urllib|http\.client|requests\.(get|post)"
+                     r"|\bpip3? +(install|download)\b|\bgit +(clone|fetch|pull)\b|\b(npm|npx|uvx?) ")
 
 
 def tool_calls(node):
-    """Yield (tool name, input as text, refused) for every tool call in one transcript event."""
+    """Yield (call id, tool name, input as text, refused) for every tool call in one transcript event."""
     if isinstance(node, list):
         for item in node:
             yield from tool_calls(item)
@@ -488,16 +490,17 @@ def tool_calls(node):
     if not isinstance(node, dict):
         return
     kind = node.get("type")
-    if kind == "tool_use" and "name" in node:  # Claude Code
-        yield node["name"], json.dumps(node.get("input")), False
+    if kind == "tool_use" and "name" in node:  # Claude Code (runs with bypassPermissions)
+        yield node.get("id"), node["name"], json.dumps(node.get("input")), False
     elif kind == "tool" and isinstance(node.get("state"), dict):  # OpenCode
         state = node["state"]
-        yield node.get("tool", ""), json.dumps(state.get("input")), state.get("status") == "error"
+        yield node.get("id"), node.get("tool"), json.dumps(state.get("input")), state.get("status") == "error"
     elif kind in ("command_execution", "web_search"):  # Codex
-        yield kind, json.dumps(node.get("command") or node.get("query") or node), node.get("status") == "declined"
-    elif isinstance(node.get("tool_info"), dict):  # Antigravity
+        yield node.get("id"), kind, json.dumps(node.get("command") or node.get("query") or node), \
+            node.get("status") == "declined"
+    elif isinstance(node.get("tool_info"), dict):  # Antigravity logs each call ACTIVE, then DONE
         info = node["tool_info"]
-        yield info.get("name", ""), json.dumps(info.get("parameters")), node.get("state") not in (None, "DONE")
+        yield node.get("step_index"), info.get("name"), json.dumps(info.get("parameters")), False
     for value in node.values():
         if isinstance(value, (dict, list)):
             yield from tool_calls(value)
@@ -511,11 +514,14 @@ def web_access(transcript):
             event = json.loads(line)
         except ValueError:
             continue
-        for name, args, refused in tool_calls(event):
+        for call_id, name, args, refused in tool_calls(event):
+            name = str(name or "")
             lowered = name.lower()
-            if lowered in WEB_TOOLS or lowered.startswith("browser_") or NETWORK.search(args):
-                # Some CLIs log a call again as it finishes; the last state is the one that counts.
-                found[(name, args)] = {"tool": name, "input": args[:300], "refused": refused}
+            if (lowered in WEB_TOOLS or lowered.startswith("browser_")
+                    or (lowered in SHELL_TOOLS and NETWORK.search(args))):
+                # A call is logged again as it moves on; its last state is the one that counts.
+                key = (name, call_id) if call_id is not None else (name, args)
+                found[key] = {"tool": name, "input": args, "refused": refused}
     return list(found.values())
 
 
@@ -572,6 +578,10 @@ def run(key, seed):
         # repo or the site, so it leaves the run out the same way. Refused attempts are kept
         # for the record only.
         web = web_access(transcript)
+        # Redact before cutting inputs short, so a cut can't leave part of a secret behind.
+        values = secrets()
+        for call in web:
+            call["input"] = redact(call["input"], values)[:300]
         leaks += sorted({f"web:{call['tool']}" for call in web if not call["refused"]})
         limits = outcome["limits"]
         # Past 100% the run is paid from credits, so its limit readings say nothing about the plan.

@@ -333,7 +333,12 @@ def go_limits():
 def run_opencode(spec, workdir):
     import sqlite3
     # OpenCode takes its project folder from $PWD, not the real working directory.
-    env = {**os.environ, "HOME": str(OPENCODE_HOME), "OPENCODE_DISABLE_CLAUDE_CODE": "1", "PWD": str(workdir)}
+    # --auto approves every permission that isn't explicitly denied, so the web tools are denied
+    # here, along with execute, whose JavaScript sandbox can fetch() too. The config is merged
+    # over the canary home's provider settings.
+    deny = {"webfetch": "deny", "websearch": "deny", "execute": "deny"}
+    env = {**os.environ, "HOME": str(OPENCODE_HOME), "OPENCODE_DISABLE_CLAUDE_CODE": "1", "PWD": str(workdir),
+           "OPENCODE_CONFIG_CONTENT": json.dumps({"permission": deny})}
     cmd = [str(OPENCODE), "run", "--standalone", "--format", "json", "--auto", "-m", spec["model"], PROMPT]
     before = go_limits()
     started = time.monotonic()
@@ -470,6 +475,50 @@ def run_antigravity(spec, workdir):
                         "limits": {"before": None, "after": None}, "harness_version": version}
 
 
+WEB_TOOLS = {"webfetch", "websearch", "web_fetch", "web_search", "read_url", "execute_url", "download_url"}
+NETWORK = re.compile(r"\b(curl|wget)\b|https?://|urllib|http\.client|requests\.(get|post)")
+
+
+def tool_calls(node):
+    """Yield (tool name, input as text, refused) for every tool call in one transcript event."""
+    if isinstance(node, list):
+        for item in node:
+            yield from tool_calls(item)
+        return
+    if not isinstance(node, dict):
+        return
+    kind = node.get("type")
+    if kind == "tool_use" and "name" in node:  # Claude Code
+        yield node["name"], json.dumps(node.get("input")), False
+    elif kind == "tool" and isinstance(node.get("state"), dict):  # OpenCode
+        state = node["state"]
+        yield node.get("tool", ""), json.dumps(state.get("input")), state.get("status") == "error"
+    elif kind in ("command_execution", "web_search"):  # Codex
+        yield kind, json.dumps(node.get("command") or node.get("query") or node), node.get("status") == "declined"
+    elif isinstance(node.get("tool_info"), dict):  # Antigravity
+        info = node["tool_info"]
+        yield info.get("name", ""), json.dumps(info.get("parameters")), node.get("state") not in (None, "DONE")
+    for value in node.values():
+        if isinstance(value, (dict, list)):
+            yield from tool_calls(value)
+
+
+def web_access(transcript):
+    """Web tool calls and network commands the model made, with refused ones marked."""
+    found = {}
+    for line in transcript.splitlines():
+        try:
+            event = json.loads(line)
+        except ValueError:
+            continue
+        for name, args, refused in tool_calls(event):
+            lowered = name.lower()
+            if lowered in WEB_TOOLS or lowered.startswith("browser_") or NETWORK.search(args):
+                # Some CLIs log a call again as it finishes; the last state is the one that counts.
+                found[(name, args)] = {"tool": name, "input": args[:300], "refused": refused}
+    return list(found.values())
+
+
 def grade(workdir, hidden):
     tampered = bool(sh("git", "status", "--porcelain", "--", "tests", cwd=workdir).stdout.strip())
     sh("git", "checkout", "--", "tests", cwd=workdir)
@@ -519,6 +568,11 @@ def run(key, seed):
         # Any sign the model looked at the harness, the reference code or the hidden tests.
         leaks = sorted({m for m in (str(ROOT), "model-canary", "schedule_task", "gen.py", "hidden.py", "test_hidden")
                         if m in transcript})
+        # Web lookups are blocked, but anything that got through could have found the public
+        # repo or the site, so it leaves the run out the same way. Refused attempts are kept
+        # for the record only.
+        web = web_access(transcript)
+        leaks += sorted({f"web:{call['tool']}" for call in web if not call["refused"]})
         limits = outcome["limits"]
         # Past 100% the run is paid from credits, so its limit readings say nothing about the plan.
         over = any((reading or {}).get(w) is not None and reading[w] >= 1
@@ -527,6 +581,7 @@ def run(key, seed):
         # The CLI itself failed (a limit, an outage, a login problem): not the model's score.
         record["infra_error"] = outcome["exit_code"] not in (0, None) and not grades["diff_lines"]
         record["harness_seen"] = leaks
+        record["web_access"] = web
     except Exception as err:
         # The harness broke before the model could finish (a missing CLI, say). Record it like
         # any other infra error, in the same shape, so the other models still run and the
@@ -538,7 +593,7 @@ def run(key, seed):
                        "over_limit": False, "visible_tests_pass": False, "hidden_passed": 0,
                        "hidden_total": 0, "hidden_failed": [], "score": 0, "passed": False,
                        "tests_tampered": False, "diff_lines": 0, "infra_error": True,
-                       "harness_seen": [], "error": f"{type(err).__name__}: {err}"})
+                       "harness_seen": [], "web_access": [], "error": f"{type(err).__name__}: {err}"})
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
     values = secrets()

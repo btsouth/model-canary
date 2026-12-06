@@ -41,8 +41,8 @@ tokens and cost on an identical piece of work are the trends to watch.
 ## How a run works
 
 `run.py` generates the day's variant into a temporary git repo and runs the model through its
-own CLI (Claude Code, Codex, Antigravity or OpenCode) with fixed settings: medium effort, no web
-access, and none of my personal instructions, plugins or MCP servers. Three entries differ on effort:
+own CLI (Claude Code, Codex, Antigravity or OpenCode) with fixed settings: medium effort, web
+tools turned off, and none of my personal instructions, plugins or MCP servers. Three entries differ on effort:
 Haiku 5.5 and Luna 6 also run a second time at high, as their own entries, and DeepSeek runs
 at its default because OpenCode offers it low, high and max but no medium. It records:
 
@@ -58,7 +58,10 @@ same numbers, so a single run's limit cost is rough. The trend over many runs is
 part. A run where the CLI itself failed (a limit, an outage) is marked `infra_error` and left
 out of the summary. The task runs in `/tmp`, and the hidden tests are written only after the
 model finishes. A run whose transcript shows the model reading this repo, the reference code
-or the hidden tests is marked `harness_seen` and left out too. Runs that start or end past
+or the hidden tests is marked `harness_seen` and left out too, and so is one where a web lookup
+got through: a web tool call, or a shell command or script that reaches a URL, `curl` or `wget`.
+The shell itself still has network access, so that check is what catches it. Every web attempt,
+refused ones included, is listed in the run's `web_access`. Runs that start or end past
 100% of a limit are paid from credits and marked
 `over_limit`, so they are left out of limit trends.
 

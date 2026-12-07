@@ -456,5 +456,19 @@
       "by": "claude-opus-5-5",
       "note": "Day names were off by one because `_DAYS` was built from `calendar.day_abbr`, which starts at Monday, so `MON` became 0 (Sunday) and `SUN` became 6 (Saturday). The spec numbers day of week with 0 and 7 as Sunday, so `MON` must be 1 and `SUN` must be 0."
     }
+  },
+  "2026-12-07": {
+    "luna": {
+      "cause": "model",
+      "checked": "2026-12-07",
+      "by": "claude-opus-5-5",
+      "note": "The day-of-week field was parsed without any name table, so names like `SAT`, `MON` or `sUn` were rejected with `ValueError`. The spec says `SUN` to `SAT` are allowed in that field in any case. The unused `_DAYS` table was also wrong, mapping `MON` to 0 instead of Sunday to 0."
+    },
+    "neon": {
+      "cause": "model",
+      "checked": "2026-12-07",
+      "by": "claude-opus-5-5",
+      "note": "For `N/S` in the day-of-week field the code listed values only up to 6, so `1/3` became Monday and Thursday. The spec says `N/S` runs up to the field's maximum, which is 7 for day of week, so `1/3` also includes 7, which is Sunday."
+    }
   }
 }

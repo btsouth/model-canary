@@ -104,7 +104,9 @@ Each run writes `results/runs/<date>/<model>/` (result, redacted transcript and 
 appends a line to `results/runs.jsonl`. `summarize.py` builds `results/summary.json` for the
 site: per model its name, vendor, family, first and last day, retirement and every counted run,
 plus the days a CLI version or plan changed, so the site can mark them instead of letting the
-jump look like the model. Only the current task version counts, so if the task itself ever
+jump look like the model. Each failed run lists the hidden tests it failed, and `tests` gives the
+input of every hidden test that is the same each day, so the site can tell a model repeating an
+old mistake from one making a new one. Only the current task version counts, so if the task itself ever
 changes, every model's history starts over.
 
 ## Running it

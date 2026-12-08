@@ -10,6 +10,7 @@ import statistics
 from pathlib import Path
 
 from run import MODELS
+from schedule_task import FIXED_RUNS, INVALID
 
 RESULTS = Path(__file__).resolve().parent / "results"
 TASK_VERSION = 3
@@ -35,6 +36,14 @@ def events(runs):
             seen[key] = value
     # One marker per vendor, kind and day.
     return list({(e["date"], e["vendor"], e["kind"]): e for e in out}.values())
+
+
+def fixed_tests():
+    """The hidden tests whose input is the same every day, by name, so the site can show what a
+    repeated miss was about. The random ones change daily and aren't listed."""
+    out = {f"next_{name}": expr for name, expr, _ in FIXED_RUNS}
+    out.update({f"bad_expr_{i:02d}": expr for i, expr in enumerate(INVALID)})
+    return out
 
 
 def main():
@@ -84,13 +93,15 @@ def main():
                                                   "limits", "api_cost_usd", "turns", "harness_version", "plan")},
                          "tokens": sum((r.get("tokens") or {}).values()) - (r.get("tokens") or {}).get("reasoning", 0),
                          "output": (r.get("tokens") or {}).get("output", 0),
+                         **({"failed": r.get("hidden_failed") or []} if not r["passed"] else {}),
                          **({"review": review(r)} if review(r) else {})}
                         for r in mine],
         }
     (RESULTS / "summary.json").write_text(json.dumps({
         "schema": 2, "task_version": TASK_VERSION,
         "updated": latest["started_at"], "date": latest["date"], "variant": latest.get("variant"),
-        "hidden_total": latest.get("hidden_total"), "events": events(counted), "models": models}, indent=2) + "\n")
+        "hidden_total": latest.get("hidden_total"), "events": events(counted), "tests": fixed_tests(),
+        "models": models}, indent=2) + "\n")
 
 
 if __name__ == "__main__":

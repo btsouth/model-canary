@@ -117,6 +117,63 @@
       "text": "Antigravity 1.5.26"
     }
   ],
+  "tests": {
+    "next_every_quarter_hour": "*/15 * * * *",
+    "next_strictly_after": "30 9 * * *",
+    "next_ignores_seconds": "* * * * *",
+    "next_year_rollover": "0 0 1 1 *",
+    "next_leap_day": "0 0 29 2 *",
+    "next_last_day": "0 18 L * *",
+    "next_last_day_leap": "0 18 L 2 *",
+    "next_last_friday": "0 9 * * 5L",
+    "next_third_monday": "0 9 * * 1#3",
+    "next_fifth_monday": "0 9 * * 1#5",
+    "next_sunday_as_seven": "0 8 * * 7",
+    "next_both_day_fields": "0 12 1 * MON",
+    "next_both_day_fields_step": "0 12 */10 * 1-5/2",
+    "next_wrapping_hours": "0 22-2/2 * * *",
+    "next_wrapping_days": "0 6 * * FRI-MON",
+    "next_question_mark": "0 7 ? * ?",
+    "next_shortcut_weekly": "@WEEKLY",
+    "next_shortcut_hourly": "  @hourly ",
+    "next_never_feb_30": "0 0 30 2 *",
+    "next_never_short_months_31": "0 0 31 4,6,9,11 *",
+    "next_rare_leap_monday": "0 0 29 2 1#5",
+    "next_rare_leap_sunday_last": "0 0 29 FEB 0L",
+    "next_names_any_case": "0 0 1 jAn-MaR sUn",
+    "next_tabs_between_fields": "5\t4 \t * * *",
+    "next_leading_zeros": "05 04 01 01 *",
+    "next_step_from_value": "10/20 * * * *",
+    "next_dow_step_wraps_seven": "0 0 * * 1/3",
+    "bad_expr_00": "60 * * * *",
+    "bad_expr_01": "* 24 * * *",
+    "bad_expr_02": "* * 0 * *",
+    "bad_expr_03": "* * 32 * *",
+    "bad_expr_04": "* * * 13 *",
+    "bad_expr_05": "* * * * 8",
+    "bad_expr_06": "*/0 * * * *",
+    "bad_expr_07": "* * * *",
+    "bad_expr_08": "* * * * * *",
+    "bad_expr_09": "@reboot",
+    "bad_expr_10": "a * * * *",
+    "bad_expr_11": "* L * * *",
+    "bad_expr_12": "* * * * L",
+    "bad_expr_13": "* * * * 8L",
+    "bad_expr_14": "* * * * 1#6",
+    "bad_expr_15": "* * * JAN-MAR/x *",
+    "bad_expr_16": "1,,2 * * * *",
+    "bad_expr_17": "* * * * JAN",
+    "bad_expr_18": "* * * MON *",
+    "bad_expr_19": "? * * * *",
+    "bad_expr_20": "* * 5L * *",
+    "bad_expr_21": "* * * * MON#2",
+    "bad_expr_22": "*-5 * * * *",
+    "bad_expr_23": "",
+    "bad_expr_24": "5-1 * * * *",
+    "bad_expr_25": "* * * * SAT-TUE",
+    "bad_expr_26": "1-2-3 * * * *",
+    "bad_expr_27": "* * L/2 * *"
+  },
   "models": {
     "opus": {
       "model": "claude-opus-5-5",
@@ -1938,6 +1995,9 @@
           "plan": "Claude Max",
           "tokens": 140333,
           "output": 12400,
+          "failed": [
+            "next_random_05"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-10-31",
@@ -2104,6 +2164,10 @@
           "plan": "Claude Ultra",
           "tokens": 217225,
           "output": 18525,
+          "failed": [
+            "matches_random_00",
+            "next_random_12"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -2224,6 +2288,9 @@
           "plan": "Claude Ultra",
           "tokens": 113728,
           "output": 12068,
+          "failed": [
+            "matches_run_time_07"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-18",
@@ -2299,6 +2366,9 @@
           "plan": "Claude Ultra",
           "tokens": 233215,
           "output": 14746,
+          "failed": [
+            "next_random_06"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-21",
@@ -2420,6 +2490,9 @@
           "plan": "Claude Ultra",
           "tokens": 142964,
           "output": 13591,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-26",
@@ -2520,6 +2593,10 @@
           "plan": "Claude Max",
           "tokens": 90826,
           "output": 8866,
+          "failed": [
+            "bad_expr_27",
+            "fields_rejects_duplicate"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-10-31",
@@ -2594,6 +2671,9 @@
           "plan": "Claude Ultra",
           "tokens": 73433,
           "output": 10937,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -2622,6 +2702,9 @@
           "plan": "Claude Ultra",
           "tokens": 74712,
           "output": 10774,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -2719,6 +2802,9 @@
           "plan": "Claude Ultra",
           "tokens": 98515,
           "output": 10561,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-15",
@@ -2794,6 +2880,9 @@
           "plan": "Claude Ultra",
           "tokens": 71369,
           "output": 9607,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-18",
@@ -3007,6 +3096,9 @@
           "plan": "Claude Ultra",
           "tokens": 96642,
           "output": 10377,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-27",
@@ -3082,6 +3174,9 @@
           "plan": "Claude Ultra",
           "tokens": 129770,
           "output": 12017,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-01",
@@ -3134,6 +3229,9 @@
           "plan": "Claude Ultra",
           "tokens": 73216,
           "output": 10194,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-03",
@@ -3163,6 +3261,9 @@
           "plan": "Claude Ultra",
           "tokens": 72562,
           "output": 9914,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-04",
@@ -3192,6 +3293,9 @@
           "plan": "Claude Ultra",
           "tokens": 69593,
           "output": 8888,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-05",
@@ -3453,6 +3557,10 @@
           "plan": "Claude Ultra",
           "tokens": 334000,
           "output": 24168,
+          "failed": [
+            "bad_expr_27",
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -3665,6 +3773,9 @@
           "plan": "Claude Ultra",
           "tokens": 474153,
           "output": 36788,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-21",
@@ -4570,6 +4681,9 @@
           "plan": "Claude Ultra",
           "tokens": 806396,
           "output": 54051,
+          "failed": [
+            "bad_expr_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-08",
@@ -5293,6 +5407,9 @@
           "plan": "ChatGPT",
           "tokens": 168964,
           "output": 5642,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-10-31",
@@ -5574,6 +5691,11 @@
           "plan": "ChatGPT",
           "tokens": 173882,
           "output": 5487,
+          "failed": [
+            "next_dow_step_wraps_seven",
+            "next_random_18",
+            "next_random_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-15",
@@ -5741,6 +5863,9 @@
           "plan": "ChatGPT",
           "tokens": 175656,
           "output": 5569,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-22",
@@ -6347,6 +6472,9 @@
           "plan": "ChatGPT",
           "tokens": 149773,
           "output": 4466,
+          "failed": [
+            "next_random_06"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-21",
@@ -6399,6 +6527,9 @@
           "plan": "ChatGPT",
           "tokens": 132575,
           "output": 3597,
+          "failed": [
+            "matches_run_time_09"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-23",
@@ -7559,6 +7690,9 @@
           "plan": "ChatGPT",
           "tokens": 151991,
           "output": 4833,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -7610,6 +7744,9 @@
           "plan": "ChatGPT",
           "tokens": 160047,
           "output": 5097,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -7799,6 +7936,9 @@
           "plan": "ChatGPT",
           "tokens": 109916,
           "output": 4674,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-19",
@@ -8012,6 +8152,9 @@
           "plan": "ChatGPT",
           "tokens": 152573,
           "output": 4940,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-27",
@@ -8158,6 +8301,11 @@
           "plan": "ChatGPT",
           "tokens": 259623,
           "output": 4946,
+          "failed": [
+            "next_dow_step_wraps_seven",
+            "next_random_05",
+            "next_shortcut_hourly"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-10-31",
@@ -8186,6 +8334,33 @@
           "plan": "ChatGPT",
           "tokens": 179423,
           "output": 4501,
+          "failed": [
+            "matches_random_01",
+            "matches_run_time_00",
+            "matches_run_time_01",
+            "matches_run_time_02",
+            "matches_run_time_03",
+            "matches_run_time_04",
+            "matches_run_time_05",
+            "matches_run_time_06",
+            "next_both_day_fields",
+            "next_both_day_fields_step",
+            "next_names_any_case",
+            "next_random_01",
+            "next_random_03",
+            "next_random_07",
+            "next_random_13",
+            "next_random_14",
+            "next_random_15",
+            "next_random_18",
+            "next_random_20",
+            "next_random_21",
+            "next_random_22",
+            "next_random_25",
+            "next_random_26",
+            "next_random_27",
+            "next_random_28"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-10-31",
@@ -8237,6 +8412,9 @@
           "plan": "ChatGPT",
           "tokens": 233081,
           "output": 5482,
+          "failed": [
+            "next_random_19"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -8265,6 +8443,9 @@
           "plan": "ChatGPT",
           "tokens": 196207,
           "output": 5211,
+          "failed": [
+            "next_question_mark"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -8293,6 +8474,13 @@
           "plan": "ChatGPT",
           "tokens": 268948,
           "output": 4120,
+          "failed": [
+            "bad_expr_25",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_question_mark",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -8321,6 +8509,12 @@
           "plan": "ChatGPT",
           "tokens": 158005,
           "output": 3842,
+          "failed": [
+            "matches_run_time_05",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_13"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -8349,6 +8543,11 @@
           "plan": "ChatGPT",
           "tokens": 181928,
           "output": 4382,
+          "failed": [
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_10"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-13",
@@ -8400,6 +8599,16 @@
           "plan": "ChatGPT",
           "tokens": 252306,
           "output": 6399,
+          "failed": [
+            "bad_expr_25",
+            "matches_run_time_06",
+            "matches_run_time_07",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_18",
+            "next_random_27",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-15",
@@ -8429,6 +8638,15 @@
           "plan": "ChatGPT",
           "tokens": 291040,
           "output": 4882,
+          "failed": [
+            "matches_run_time_02",
+            "matches_run_time_06",
+            "next_both_day_fields",
+            "next_last_day",
+            "next_last_day_leap",
+            "next_names_any_case",
+            "next_question_mark"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-16",
@@ -8458,6 +8676,16 @@
           "plan": "ChatGPT",
           "tokens": 362195,
           "output": 6307,
+          "failed": [
+            "matches_run_time_07",
+            "matches_run_time_08",
+            "next_names_any_case",
+            "next_question_mark",
+            "next_random_07",
+            "next_random_10",
+            "next_random_14",
+            "next_random_22"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-17",
@@ -8487,6 +8715,17 @@
           "plan": "ChatGPT",
           "tokens": 141446,
           "output": 3186,
+          "failed": [
+            "bad_expr_25",
+            "matches_run_time_00",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_04",
+            "next_random_13",
+            "next_random_17",
+            "next_random_28",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-19",
@@ -8539,6 +8778,49 @@
           "plan": "ChatGPT",
           "tokens": 230602,
           "output": 5733,
+          "failed": [
+            "matches_run_time_00",
+            "matches_run_time_02",
+            "matches_run_time_03",
+            "matches_run_time_04",
+            "matches_run_time_05",
+            "matches_run_time_06",
+            "matches_run_time_07",
+            "matches_run_time_08",
+            "next_both_day_fields",
+            "next_both_day_fields_step",
+            "next_dow_step_wraps_seven",
+            "next_leading_zeros",
+            "next_leap_day",
+            "next_names_any_case",
+            "next_random_01",
+            "next_random_02",
+            "next_random_03",
+            "next_random_04",
+            "next_random_06",
+            "next_random_07",
+            "next_random_08",
+            "next_random_09",
+            "next_random_10",
+            "next_random_11",
+            "next_random_12",
+            "next_random_15",
+            "next_random_17",
+            "next_random_18",
+            "next_random_19",
+            "next_random_20",
+            "next_random_22",
+            "next_random_23",
+            "next_random_24",
+            "next_random_26",
+            "next_random_27",
+            "next_random_29",
+            "next_rare_leap_monday",
+            "next_rare_leap_sunday_last",
+            "next_shortcut_weekly",
+            "next_sunday_as_seven",
+            "next_year_rollover"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-20",
@@ -8568,6 +8850,14 @@
           "plan": "ChatGPT",
           "tokens": 197999,
           "output": 5989,
+          "failed": [
+            "bad_expr_25",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_06",
+            "next_random_18",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-21",
@@ -8620,6 +8910,17 @@
           "plan": "ChatGPT",
           "tokens": 264425,
           "output": 5620,
+          "failed": [
+            "fields_keeps_inner_spaces",
+            "matches_run_time_07",
+            "matches_run_time_09",
+            "next_fifth_monday",
+            "next_last_friday",
+            "next_random_28",
+            "next_rare_leap_monday",
+            "next_rare_leap_sunday_last",
+            "next_third_monday"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-23",
@@ -8649,6 +8950,12 @@
           "plan": "ChatGPT",
           "tokens": 203122,
           "output": 4574,
+          "failed": [
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_10",
+            "next_random_27"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-24",
@@ -8678,6 +8985,35 @@
           "plan": "ChatGPT",
           "tokens": 184596,
           "output": 5164,
+          "failed": [
+            "matches_random_01",
+            "matches_run_time_00",
+            "matches_run_time_01",
+            "matches_run_time_03",
+            "matches_run_time_06",
+            "matches_run_time_08",
+            "next_both_day_fields",
+            "next_both_day_fields_step",
+            "next_dow_step_wraps_seven",
+            "next_last_friday",
+            "next_names_any_case",
+            "next_random_01",
+            "next_random_03",
+            "next_random_09",
+            "next_random_11",
+            "next_random_12",
+            "next_random_13",
+            "next_random_15",
+            "next_random_18",
+            "next_random_19",
+            "next_random_20",
+            "next_random_22",
+            "next_random_23",
+            "next_random_26",
+            "next_random_27",
+            "next_random_28",
+            "next_rare_leap_sunday_last"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-25",
@@ -8707,6 +9043,16 @@
           "plan": "ChatGPT",
           "tokens": 231669,
           "output": 4376,
+          "failed": [
+            "bad_expr_25",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_05",
+            "next_random_17",
+            "next_random_20",
+            "next_random_28",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-26",
@@ -8736,6 +9082,11 @@
           "plan": "ChatGPT",
           "tokens": 224280,
           "output": 4610,
+          "failed": [
+            "matches_random_03",
+            "next_random_13",
+            "next_random_24"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-27",
@@ -8765,6 +9116,10 @@
           "plan": "ChatGPT",
           "tokens": 138951,
           "output": 4582,
+          "failed": [
+            "next_dow_step_wraps_seven",
+            "next_sunday_as_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-28",
@@ -8794,6 +9149,10 @@
           "plan": "ChatGPT",
           "tokens": 264134,
           "output": 4870,
+          "failed": [
+            "matches_run_time_03",
+            "next_question_mark"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-29",
@@ -8823,6 +9182,17 @@
           "plan": "ChatGPT",
           "tokens": 243688,
           "output": 3902,
+          "failed": [
+            "bad_expr_25",
+            "matches_run_time_00",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_00",
+            "next_random_03",
+            "next_random_09",
+            "next_random_12",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-01",
@@ -8898,6 +9268,52 @@
           "plan": "ChatGPT",
           "tokens": 231635,
           "output": 5257,
+          "failed": [
+            "bad_expr_25",
+            "matches_random_00",
+            "matches_random_01",
+            "matches_random_02",
+            "matches_random_03",
+            "matches_run_time_00",
+            "matches_run_time_01",
+            "matches_run_time_02",
+            "matches_run_time_03",
+            "matches_run_time_04",
+            "matches_run_time_05",
+            "matches_run_time_06",
+            "matches_run_time_07",
+            "matches_run_time_08",
+            "matches_run_time_09",
+            "next_both_day_fields",
+            "next_both_day_fields_step",
+            "next_names_any_case",
+            "next_random_00",
+            "next_random_02",
+            "next_random_03",
+            "next_random_04",
+            "next_random_05",
+            "next_random_06",
+            "next_random_07",
+            "next_random_08",
+            "next_random_09",
+            "next_random_10",
+            "next_random_12",
+            "next_random_13",
+            "next_random_14",
+            "next_random_15",
+            "next_random_16",
+            "next_random_17",
+            "next_random_18",
+            "next_random_20",
+            "next_random_22",
+            "next_random_23",
+            "next_random_24",
+            "next_random_25",
+            "next_random_26",
+            "next_random_27",
+            "next_random_28",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-03",
@@ -8927,6 +9343,20 @@
           "plan": "ChatGPT",
           "tokens": 187752,
           "output": 5877,
+          "failed": [
+            "matches_random_00",
+            "matches_run_time_00",
+            "matches_run_time_05",
+            "matches_run_time_09",
+            "next_random_02",
+            "next_random_04",
+            "next_random_08",
+            "next_random_09",
+            "next_random_13",
+            "next_random_14",
+            "next_random_16",
+            "next_random_28"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-04",
@@ -8956,6 +9386,12 @@
           "plan": "ChatGPT",
           "tokens": 255994,
           "output": 5379,
+          "failed": [
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_17",
+            "next_random_23"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-05",
@@ -8985,6 +9421,13 @@
           "plan": "ChatGPT",
           "tokens": 153011,
           "output": 4327,
+          "failed": [
+            "bad_expr_25",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_01",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-07",
@@ -9014,6 +9457,17 @@
           "plan": "ChatGPT",
           "tokens": 159957,
           "output": 3342,
+          "failed": [
+            "bad_expr_25",
+            "matches_run_time_07",
+            "next_both_day_fields",
+            "next_dow_step_wraps_seven",
+            "next_names_any_case",
+            "next_random_26",
+            "next_random_27",
+            "next_sunday_as_seven",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-08",
@@ -9137,6 +9591,13 @@
           "plan": "ChatGPT",
           "tokens": 407443,
           "output": 8212,
+          "failed": [
+            "matches_run_time_07",
+            "matches_run_time_08",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_14"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-17",
@@ -9189,6 +9650,14 @@
           "plan": "ChatGPT",
           "tokens": 264460,
           "output": 6446,
+          "failed": [
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_02",
+            "next_random_05",
+            "next_random_11",
+            "next_random_29"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-19",
@@ -9218,6 +9687,9 @@
           "plan": "ChatGPT",
           "tokens": 376104,
           "output": 8924,
+          "failed": [
+            "matches_run_time_05"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-20",
@@ -9247,6 +9719,11 @@
           "plan": "ChatGPT",
           "tokens": 276999,
           "output": 9513,
+          "failed": [
+            "bad_expr_24",
+            "next_random_06",
+            "next_shortcut_hourly"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-21",
@@ -9299,6 +9776,10 @@
           "plan": "ChatGPT",
           "tokens": 435976,
           "output": 9970,
+          "failed": [
+            "matches_random_03",
+            "matches_run_time_02"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-23",
@@ -9374,6 +9855,14 @@
           "plan": "ChatGPT",
           "tokens": 389414,
           "output": 9592,
+          "failed": [
+            "bad_expr_25",
+            "next_both_day_fields",
+            "next_names_any_case",
+            "next_random_17",
+            "next_random_20",
+            "next_wrapping_days"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-26",
@@ -9426,6 +9915,9 @@
           "plan": "ChatGPT",
           "tokens": 329228,
           "output": 7871,
+          "failed": [
+            "matches_run_time_03"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-28",
@@ -9547,6 +10039,9 @@
           "plan": "ChatGPT",
           "tokens": 432865,
           "output": 12840,
+          "failed": [
+            "matches_run_time_03"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-03",
@@ -9576,6 +10071,10 @@
           "plan": "ChatGPT",
           "tokens": 216335,
           "output": 7396,
+          "failed": [
+            "matches_run_time_00",
+            "next_random_16"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-04",
@@ -9651,6 +10150,11 @@
           "plan": "ChatGPT",
           "tokens": 665827,
           "output": 11707,
+          "failed": [
+            "next_random_07",
+            "next_random_22",
+            "next_random_24"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-08",
@@ -9716,6 +10220,9 @@
           "plan": "Gemini API",
           "tokens": 266695,
           "output": 34914,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-22",
@@ -9739,6 +10246,9 @@
           "plan": "Gemini API",
           "tokens": 259853,
           "output": 32807,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-23",
@@ -9796,6 +10306,9 @@
           "plan": "Gemini API",
           "tokens": 272813,
           "output": 33603,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-26",
@@ -9819,6 +10332,9 @@
           "plan": "Gemini API",
           "tokens": 270612,
           "output": 35117,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-27",
@@ -9859,6 +10375,9 @@
           "plan": "Gemini API",
           "tokens": 377716,
           "output": 34690,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-11-29",
@@ -9882,6 +10401,9 @@
           "plan": "Gemini API",
           "tokens": 340582,
           "output": 31109,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-01",
@@ -9905,6 +10427,9 @@
           "plan": "Gemini API",
           "tokens": 422345,
           "output": 34420,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-01",
@@ -9928,6 +10453,9 @@
           "plan": "Gemini API",
           "tokens": 557342,
           "output": 39395,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-02",
@@ -9951,6 +10479,9 @@
           "plan": "Gemini API",
           "tokens": 375848,
           "output": 32787,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-03",
@@ -9974,6 +10505,9 @@
           "plan": "Gemini API",
           "tokens": 418787,
           "output": 38318,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-04",
@@ -10014,6 +10548,9 @@
           "plan": "Gemini API",
           "tokens": 576637,
           "output": 39602,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-07",
@@ -10037,6 +10574,9 @@
           "plan": "Gemini API",
           "tokens": 583339,
           "output": 38636,
+          "failed": [
+            "next_dow_step_wraps_seven"
+          ],
           "review": {
             "cause": "model",
             "checked": "2026-12-08",

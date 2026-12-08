@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "started_at": "2026-12-08T11:19:45+00:00",
+  "model_key": "luna-high",
+  "harness": "codex",
+  "model": "gpt-6-luna",
+  "plan": "ChatGPT",
+  "effort": "high",
+  "task_version": 3,
+  "seed": "2026-12-08",
+  "variant": {
+    "split": "allocate_units",
+    "tie": "earlier",
+    "sep": "|",
+    "quote": "\"",
+    "rounding": "half_even",
+    "who": "person",
+    "symbol": "\u00a3",
+    "schedule": {
+      "rule": "and",
+      "wrap": true,
+      "years": 20
+    },
+    "units": "hms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 248.8,
+  "tokens": {
+    "input": 90024,
+    "cache_read": 564096,
+    "cache_write": 0,
+    "output": 11707,
+    "reasoning": 5100
+  },
+  "api_cost_usd": 0.020497,
+  "turns": null,
+  "limits": {
+    "before": {
+      "five_hour": 0.81,
+      "seven_day": null
+    },
+    "after": {
+      "five_hour": 0.81,
+      "seven_day": null
+    }
+  },
+  "harness_version": "codex-cli 0.170.0",
+  "over_limit": false,
+  "visible_tests_pass": true,
+  "hidden_passed": 154,
+  "hidden_total": 157,
+  "hidden_failed": [
+    "next_random_07",
+    "next_random_22",
+    "next_random_24"
+  ],
+  "score": 0.981,
+  "passed": false,
+  "tests_tampered": false,
+  "diff_lines": 267,
+  "infra_error": false,
+  "harness_seen": [],
+  "web_access": []
+}

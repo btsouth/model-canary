@@ -12,6 +12,15 @@ if [ -r "$TOKEN_FILE" ]; then
   export CLAUDE_CODE_OAUTH_TOKEN
 fi
 git pull -q --ff-only origin main || true
+# /tmp on devbox is a tmpfs with a per-user quota that other work can fill (on 2026-12-06 every
+# run failed with "Disk quota exceeded"), so the task and the CLIs get their own directory on
+# disk. It is outside home so no CLAUDE.md, AGENTS.md or CLI config above it reaches the models,
+# and its name avoids the words the leak check looks for. Nothing else uses it, so whatever a
+# killed run left behind is cleared first.
+TMPDIR=/var/tmp/canary-runs
+rm -rf "$TMPDIR"
+mkdir -p "$TMPDIR"
+export TMPDIR
 rc=0
 python3 run.py all || rc=$?
 # Explain every miss that has no note yet. A failure here must not hold back the results.

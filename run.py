@@ -555,9 +555,9 @@ def run(key, seed):
     record = {"date": day_of(seed), "started_at": stamp.isoformat(timespec="seconds"), "model_key": key,
               **{k: spec[k] for k in ("harness", "model", "plan")}, "effort": effort_of(spec),
               "task_version": gen.VERSION, "seed": seed}
-    # /tmp keeps the task away from this repo, and the hidden tests stay in memory until the
-    # model is done, so there is nothing to find.
-    scratch = Path(tempfile.mkdtemp(prefix=f"canary-{key}-", dir="/tmp"))
+    # The temp dir keeps the task away from this repo, and the hidden tests stay in memory until
+    # the model is done, so there is nothing to find. daily.sh points TMPDIR at a disk directory.
+    scratch = Path(tempfile.mkdtemp(prefix=f"canary-{key}-"))
     try:
         variant = gen.generate(seed, scratch)
         workdir, hidden = scratch / "task", scratch / "hidden.py"

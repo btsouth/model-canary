@@ -522,5 +522,19 @@
       "by": "claude-opus-5-5",
       "note": "Day names were built from `calendar.day_abbr`, which starts at Monday, so `MON` meant Sunday and `SUN` meant Saturday. The code also raises `ValueError` whenever `L`, `NL` or `N#K` shares a field with other items, as in `L,7` or `1#3,Tue`. The spec makes them ordinary items in a comma-separated list."
     }
+  },
+  "2026-12-10": {
+    "luna": {
+      "cause": "model",
+      "checked": "2026-12-10",
+      "by": "claude-opus-5-5",
+      "note": "The schedule parser returned a bare set for `L` instead of a field tuple, never treated day of week `7` as Sunday (so `7` and `1/3` missed Sundays), and rejected month and day names inside ranges like `jAn-MaR`. `duration.parse` also rejected upper case units such as `5W 11M` because it compared lowercased parts to the original text. SCHEDULE.md and the `parse` docstring allow all of these."
+    },
+    "luna-high": {
+      "cause": "model",
+      "checked": "2026-12-10",
+      "by": "claude-opus-5-5",
+      "note": "The month field was parsed with `_ordinary(fields[3], 1, 12, _MONTHS, True)`, which passes `True` as the `dow` flag, so month 7 was rewritten to 0 and July never matched. The spec gives month values 1 to 12, and only the day-of-week field treats 7 as Sunday."
+    }
   }
 }

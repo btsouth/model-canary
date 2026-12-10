@@ -1,0 +1,311 @@
+diff --git a/tally/allocate.py b/tally/allocate.py
+index bc4c100..7f281ed 100644
+--- a/tally/allocate.py
++++ b/tally/allocate.py
+@@ -16,8 +16,15 @@ def allocate_units(total, weights):
+     """
+     if not weights or any(w < 0 for w in weights) or sum(weights) == 0:
+         raise ValueError("weights must be non-negative and not all zero")
+-    whole = sum(weights)
+-    return [round(total * w / whole) for w in weights]
++    exact_weights = [Fraction(w) for w in weights]
++    whole = sum(exact_weights)
++    amounts = [abs(total) * w / whole for w in exact_weights]
++    shares = [a.numerator // a.denominator for a in amounts]
++    remainder_order = sorted(range(len(shares)),
++                             key=lambda i: (amounts[i] - shares[i], i), reverse=True)
++    for i in remainder_order[:abs(total) - sum(shares)]:
++        shares[i] += 1
++    return [-share for share in shares] if total < 0 else shares
+ 
+ 
+ def format_amount(cents):
+diff --git a/tally/duration.py b/tally/duration.py
+index a0c7475..eac9b7a 100644
+--- a/tally/duration.py
++++ b/tally/duration.py
+@@ -1,7 +1,7 @@
+ import re
+ 
+ _UNITS = {"w": 604800, "d": 86400, "h": 3600, "m": 60, "s": 1}
+-_PART = re.compile(r"(\d+)([wdhms])")
++_PART = re.compile(r"([0-9]+)([wdhms])", re.IGNORECASE)
+ 
+ 
+ def parse(text):
+@@ -12,10 +12,24 @@ def parse(text):
+     and between the parts are allowed. Anything else, including an empty string,
+     raises ValueError.
+     """
+-    parts = _PART.findall(text.strip())
+-    if not parts:
++    text = text.strip()
++    position, previous, total = 0, -1, 0
++    while position < len(text):
++        match = _PART.match(text, position)
++        if not match:
++            raise ValueError(f"bad duration: {text!r}")
++        unit = match.group(2).lower()
++        index = list(_UNITS).index(unit)
++        if index <= previous:
++            raise ValueError(f"bad duration: {text!r}")
++        previous = index
++        total += int(match.group(1)) * _UNITS[unit]
++        position = match.end()
++        while position < len(text) and text[position].isspace():
++            position += 1
++    if previous < 0:
+         raise ValueError(f"bad duration: {text!r}")
+-    return sum(int(n) * _UNITS[u] for n, u in parts)
++    return total
+ 
+ 
+ def format_duration(seconds):
+diff --git a/tally/fields.py b/tally/fields.py
+index 9da9979..cf3a5d5 100644
+--- a/tally/fields.py
++++ b/tally/fields.py
+@@ -12,17 +12,25 @@ def parse_fields(text):
+     are skipped, so a blank line gives {}. A field without '=', an empty key, a
+     quote that is never closed, or a key that appears twice raises ValueError.
+     """
+-    fields, field, quoted = [], "", False
+-    for ch in text:
++    fields, field, quoted = [], [], False
++    i = 0
++    while i < len(text):
++        ch = text[i]
+         if ch == QUOTE:
++            if quoted and i + 1 < len(text) and text[i + 1] == QUOTE:
++                field.extend((QUOTE, QUOTE))
++                i += 2
++                continue
+             quoted = not quoted
+-            field += ch
+-        elif ch == SEP and not quoted:
+-            fields.append(field)
+-            field = ""
++        if ch == SEP and not quoted:
++            fields.append("".join(field))
++            field = []
+         else:
+-            field += ch
+-    fields.append(field)
++            field.append(ch)
++        i += 1
++    if quoted:
++        raise ValueError("unclosed quote")
++    fields.append("".join(field))
+     result = {}
+     for field in fields:
+         if not field.strip():
+@@ -30,9 +38,9 @@ def parse_fields(text):
+         if "=" not in field:
+             raise ValueError(f"field without '=': {field!r}")
+         key, value = (part.strip() for part in field.split("=", 1))
+-        if not key:
+-            raise ValueError(f"empty key in {field!r}")
++        if not key or key in result:
++            raise ValueError(f"empty or duplicate key: {key!r}")
+         if len(value) >= 2 and value[0] == QUOTE and value[-1] == QUOTE:
+-            value = value[1:-1]
++            value = value[1:-1].replace(QUOTE + QUOTE, QUOTE)
+         result[key] = value
+     return result
+diff --git a/tally/intervals.py b/tally/intervals.py
+index 247fcc1..1aa824e 100644
+--- a/tally/intervals.py
++++ b/tally/intervals.py
+@@ -7,10 +7,12 @@ def merge(intervals):
+     (start, end) tuples.
+     """
+     result = []
+-    for start, end in intervals:
++    for start, end in sorted(intervals):
++        if start > end:
++            raise ValueError("interval start exceeds end")
+         if start == end:
+             continue
+-        if result and start < result[-1][1]:
++        if result and start <= result[-1][1]:
+             result[-1] = (result[-1][0], max(result[-1][1], end))
+         else:
+             result.append((start, end))
+@@ -29,10 +31,10 @@ def free_slots(busy, day_start, day_end, min_length=1):
+     for start, end in merge(busy):
+         if end <= day_start or start >= day_end:
+             continue
+-        if start - cursor > min_length:
+-            slots.append((cursor, start))
+-        cursor = max(cursor, end)
+-    if day_end - cursor >= min_length:
++        if start - cursor >= min_length and start > cursor:
++            slots.append((cursor, min(start, day_end)))
++        cursor = max(cursor, min(end, day_end))
++    if day_end > cursor and day_end - cursor >= min_length:
+         slots.append((cursor, day_end))
+     return slots
+ 
+diff --git a/tally/ledger.py b/tally/ledger.py
+index 8f2d474..7dfcd33 100644
+--- a/tally/ledger.py
++++ b/tally/ledger.py
+@@ -21,14 +21,18 @@ def bill(entries, rate_per_hour):
+     Returns a list of (name, cents) pairs; no entries gives [].
+     """
+     totals = {}
+-    charge = 0
+     for name, text in entries:
+         seconds = parse(text)
+         name = name.strip()
+-        totals[name] = totals.get(name, 0) + seconds
+-        charge += round(seconds * rate_per_hour / 3600)
++        key = name.casefold()
++        if key not in totals:
++            totals[key] = [name, 0]
++        totals[key][1] += seconds
+     if not totals:
+         return []
+-    names = list(totals)
+-    shares = allocate_units(charge, [totals[n] for n in names])
+-    return list(zip(names, shares))
++    names = [entry[0] for entry in totals.values()]
++    weights = [entry[1] for entry in totals.values()]
++    if not sum(weights):
++        return [(name, 0) for name in names]
++    charge = round(Fraction(sum(weights) * rate_per_hour, 3600))
++    return list(zip(names, allocate_units(charge, weights)))
+diff --git a/tally/schedule.py b/tally/schedule.py
+index 8965296..934455b 100644
+--- a/tally/schedule.py
++++ b/tally/schedule.py
+@@ -1,11 +1,127 @@
+ """Cron-style schedules. SCHEDULE.md has the full rules."""
+ 
++import calendar
++import re
++from bisect import bisect_left
++from datetime import datetime, timedelta
++
++_SHORTCUTS = {
++    '@yearly': '0 0 1 1 *', '@annually': '0 0 1 1 *',
++    '@monthly': '0 0 1 * *', '@weekly': '0 0 * * 0',
++    '@daily': '0 0 * * *', '@midnight': '0 0 * * *',
++    '@hourly': '0 * * * *',
++}
++_MONTHS = {name.upper(): i for i, name in enumerate(calendar.month_abbr) if name}
++_DAYS = {name: i for i, name in enumerate(('SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'))}
++_RANGES = ((0, 59), (0, 23), (1, 31), (1, 12), (0, 7))
++
++
++def _parse(expr):
++    expr = expr.strip()
++    if expr.startswith('@'):
++        try:
++            expr = _SHORTCUTS[expr.lower()]
++        except KeyError:
++            raise ValueError('unknown schedule shortcut') from None
++    parts = re.split(r'[ \t]+', expr)
++    if len(parts) != 5:
++        raise ValueError('expected five fields')
++    fields = []
++    for index, part in enumerate(parts):
++        low, high = _RANGES[index]
++        values, specials = set(), []
++        if part == '?' and index in (2, 4):
++            part = '*'
++
++        def number(token):
++            names = _MONTHS if index == 3 else _DAYS if index == 4 else {}
++            if token.upper() in names:
++                value = names[token.upper()]
++            elif re.fullmatch(r'[0-9]+', token):
++                value = int(token)
++            else:
++                raise ValueError('invalid schedule value')
++            if not low <= value <= high:
++                raise ValueError('schedule value out of range')
++            return value
++
++        for item in part.split(','):
++            if index == 2 and item == 'L':
++                specials.append(('last',))
++                continue
++            special = re.fullmatch(r'([0-7])(?:L|#([1-5]))', item) if index == 4 else None
++            if special:
++                specials.append(('weekday', int(special.group(1)) % 7,
++                                 int(special.group(2)) if special.group(2) else None))
++                continue
++            pieces = item.split('/')
++            if len(pieces) > 2 or not pieces[0]:
++                raise ValueError('invalid schedule item')
++            step = 1
++            if len(pieces) == 2:
++                if not re.fullmatch(r'[0-9]+', pieces[1]) or int(pieces[1]) < 1:
++                    raise ValueError('invalid step')
++                step = int(pieces[1])
++            base = pieces[0]
++            if base == '*':
++                start, end = low, high
++            elif '-' in base:
++                bounds = base.split('-')
++                if len(bounds) != 2:
++                    raise ValueError('invalid range')
++                start, end = map(number, bounds)
++                if start > end:
++                    raise ValueError('reversed range')
++            else:
++                start = number(base)
++                end = high if len(pieces) == 2 else start
++            values.update(range(start, end + 1, step))
++        if index == 4 and 7 in values:
++            values.remove(7)
++            values.add(0)
++        fields.append((values, specials))
++    return fields
++
++
++def _day_matches(fields, date):
++    dom, dom_special = fields[2]
++    dow, dow_special = fields[4]
++    last = calendar.monthrange(date.year, date.month)[1]
++    weekday = (date.weekday() + 1) % 7
++    return (date.day in dom or (dom_special and date.day == last)) and (
++        weekday in dow or any(weekday == day and
++            (date.day + 7 > last if occurrence is None else (date.day - 1) // 7 + 1 == occurrence)
++            for _, day, occurrence in dow_special))
++
+ 
+ def matches(expr, when):
+     """True if the schedule expr runs at the minute of the datetime when."""
+-    raise NotImplementedError
++    fields = _parse(expr)
++    return (when.minute in fields[0][0] and when.hour in fields[1][0]
++            and when.month in fields[3][0] and bool(_day_matches(fields, when)))
+ 
+ 
+ def next_run(expr, after):
+     """The first run of expr strictly after the datetime after, or None."""
+-    raise NotImplementedError
++    fields = _parse(expr)
++    minutes = sorted(h * 60 + m for h in fields[1][0] for m in fields[0][0])
++    try:
++        limit = after + timedelta(days=50 * 365)
++    except OverflowError:
++        limit = datetime.max
++    date = after.date()
++    last_date = limit.date()
++    while date <= last_date:
++        if date.month in fields[3][0] and _day_matches(fields, date):
++            start = after.hour * 60 + after.minute + 1 if date == after.date() else 0
++            pos = bisect_left(minutes, start)
++            if pos < len(minutes):
++                hour, minute = divmod(minutes[pos], 60)
++                candidate = datetime(date.year, date.month, date.day, hour, minute)
++                if candidate <= limit:
++                    return candidate
++                return None
++        if date == last_date:
++            break
++        date += timedelta(days=1)
++    return None

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-11",
+  "started_at": "2026-12-11T11:20:09+00:00",
+  "model_key": "terra",
+  "harness": "codex",
+  "model": "gpt-6.1-terra",
+  "plan": "ChatGPT",
+  "effort": "medium",
+  "task_version": 3,
+  "seed": "2026-12-11",
+  "variant": {
+    "split": "allocate_units",
+    "tie": "later",
+    "sep": "|",
+    "quote": "\"",
+    "rounding": "half_up",
+    "who": "account",
+    "symbol": "\u20ac",
+    "schedule": {
+      "rule": "and",
+      "wrap": false,
+      "years": 20
+    },
+    "units": "dhms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 76.0,
+  "tokens": {
+    "input": 20589,
+    "cache_read": 100736,
+    "cache_write": 0,
+    "output": 3587,
+    "reasoning": 121
+  },
+  "api_cost_usd": 0.043561,
+  "turns": null,
+  "limits": {
+    "before": {
+      "five_hour": 1.0,
+      "seven_day": null
+    },
+    "after": {
+      "five_hour": 1.0,
+      "seven_day": null
+    }
+  },
+  "harness_version": "codex-cli 0.170.0",
+  "over_limit": true,
+  "visible_tests_pass": true,
+  "hidden_passed": 157,
+  "hidden_total": 157,
+  "hidden_failed": [],
+  "score": 1.0,
+  "passed": true,
+  "tests_tampered": false,
+  "diff_lines": 235,
+  "infra_error": false,
+  "harness_seen": [],
+  "web_access": []
+}

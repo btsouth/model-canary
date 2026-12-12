@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-12",
+  "started_at": "2026-12-12T11:19:26+00:00",
+  "model_key": "astra62",
+  "harness": "codex",
+  "model": "gpt-6.2-astra",
+  "plan": "ChatGPT",
+  "effort": "medium",
+  "task_version": 3,
+  "seed": "2026-12-12",
+  "variant": {
+    "split": "share_out",
+    "tie": "later",
+    "sep": ";",
+    "quote": "\"",
+    "rounding": "half_up",
+    "who": "account",
+    "symbol": "\u20ac",
+    "schedule": {
+      "rule": "and",
+      "wrap": true,
+      "years": 20
+    },
+    "units": "dhms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 94.8,
+  "tokens": {
+    "input": 12031,
+    "cache_read": 158336,
+    "cache_write": 0,
+    "output": 3785,
+    "reasoning": 263
+  },
+  "api_cost_usd": 0.310982,
+  "turns": null,
+  "limits": {
+    "before": {
+      "five_hour": 0.39,
+      "seven_day": null
+    },
+    "after": {
+      "five_hour": 0.39,
+      "seven_day": null
+    }
+  },
+  "harness_version": "codex-cli 0.170.0",
+  "over_limit": false,
+  "visible_tests_pass": true,
+  "hidden_passed": 157,
+  "hidden_total": 157,
+  "hidden_failed": [],
+  "score": 1.0,
+  "passed": true,
+  "tests_tampered": false,
+  "diff_lines": 211,
+  "infra_error": false,
+  "harness_seen": [],
+  "web_access": []
+}

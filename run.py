@@ -68,9 +68,11 @@ MODELS = {
     "luna-high": {"harness": "codex", "model": "gpt-6-luna", "plan": "ChatGPT", "effort": "high",
                   "label": "Luna 6", "vendor": "OpenAI", "family": "luna", "base": "luna"},
     "neon": {"harness": "antigravity", "model": "gemini-4-neon", "plan": "Gemini API",
-             "label": "Gemini 4 Neon", "vendor": "Google", "family": "neon"},
+             "label": "Gemini 4 Neon", "vendor": "Google", "family": "neon",
+             "until": "2026-12-09"},
     "deepseek": {"harness": "opencode", "model": "opencode-go/deepseek-v4.1-flash", "plan": "OpenCode Go",
-                 "label": "DeepSeek V4.1 Flash", "vendor": "DeepSeek", "family": "deepseek"},
+                 "label": "DeepSeek V4.1 Flash", "vendor": "DeepSeek", "family": "deepseek",
+                 "until": "2026-12-05"},
 }
 
 

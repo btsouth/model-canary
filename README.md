@@ -41,10 +41,9 @@ tokens and cost on an identical piece of work are the trends to watch.
 ## How a run works
 
 `run.py` generates the day's variant into a temporary git repo and runs the model through its
-own CLI (Claude Code, Codex, Antigravity or OpenCode) with fixed settings: medium effort, web
-tools turned off, and none of my personal instructions, plugins or MCP servers. Three entries differ on effort:
-Haiku 5.5 and Luna 6 also run a second time at high, as their own entries, and DeepSeek runs
-at its default because OpenCode offers it low, high and max but no medium. It records:
+own CLI (Claude Code or Codex) with fixed settings, web tools turned off, and none of my
+personal instructions, plugins or MCP servers. The default effort is medium. Haiku 5.5
+and Luna 6 also run a second time at high, as their own entries. It records:
 
 - score, pass or fail, which hidden tests failed, and the diff
 - wall-clock time
@@ -87,7 +86,9 @@ When a vendor ships a new version, it gets its own entry next to the old one ins
 over the old one's history, so each line on the chart stays one model. The old entry gets
 `until` (its last day) and `successor`: the two run side by side for two weeks, which gives the
 site enough same-day pairs to say how the new version compares, and then the old one stops.
-Entries are never deleted, so a retired model keeps its name and its full record on the site.
+To retire a model without a replacement, set only `until`. Daily runs and the freshness
+check skip it after that date. Entries are never deleted, so a retired model keeps its name
+and its full record on the site.
 
 ## When a day goes missing
 

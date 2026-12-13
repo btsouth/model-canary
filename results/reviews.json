@@ -556,5 +556,13 @@
       "by": "claude-opus-5-5",
       "note": "Day-of-week names were never supported, because `_day_field` passes `None` instead of a name table to `_ordinary_field`, so `MON`, `thu` or `FRI-MON` raise `ValueError`. The spec lists `SUN`-`SAT` as valid day-of-week names in any case, and month names were handled correctly."
     }
+  },
+  "2026-12-13": {
+    "luna-high": {
+      "cause": "model",
+      "checked": "2026-12-13",
+      "by": "claude-opus-5-5",
+      "note": "The parser only allowed `*` or a single number before `/S` and raised `ValueError` for any stepped range such as `10-23/5`. SCHEDULE.md says any item, including `A-B`, may be followed by `/S`, so stepped ranges are valid."
+    }
   }
 }

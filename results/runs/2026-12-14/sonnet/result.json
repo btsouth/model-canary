@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-14",
+  "started_at": "2026-12-14T11:04:40+00:00",
+  "model_key": "sonnet",
+  "harness": "claude",
+  "model": "claude-sonnet-5-5",
+  "plan": "Claude Ultra",
+  "effort": "medium",
+  "task_version": 3,
+  "seed": "2026-12-14",
+  "variant": {
+    "split": "split",
+    "tie": "earlier",
+    "sep": ";",
+    "quote": "\"",
+    "rounding": "half_up",
+    "who": "person",
+    "symbol": "$",
+    "schedule": {
+      "rule": "and",
+      "wrap": true,
+      "years": 50
+    },
+    "units": "hms"
+  },
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_seconds": 74.2,
+  "tokens": {
+    "input": 10,
+    "cache_read": 69256,
+    "cache_write": 18487,
+    "output": 10280,
+    "reasoning": 4381
+  },
+  "api_cost_usd": 0.1836936,
+  "turns": 5,
+  "limits": {
+    "before": {
+      "five_hour": null,
+      "seven_day": 0.67
+    },
+    "after": {
+      "five_hour": null,
+      "seven_day": 0.67
+    }
+  },
+  "harness_version": "2.1.319 (Claude Code)",
+  "over_limit": false,
+  "visible_tests_pass": true,
+  "hidden_passed": 155,
+  "hidden_total": 157,
+  "hidden_failed": [
+    "bad_expr_27",
+    "next_question_mark"
+  ],
+  "score": 0.987,
+  "passed": false,
+  "tests_tampered": false,
+  "diff_lines": 274,
+  "infra_error": false,
+  "harness_seen": [],
+  "web_access": []
+}

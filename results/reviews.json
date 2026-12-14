@@ -564,5 +564,13 @@
       "by": "claude-opus-5-5",
       "note": "The parser only allowed `*` or a single number before `/S` and raised `ValueError` for any stepped range such as `10-23/5`. SCHEDULE.md says any item, including `A-B`, may be followed by `/S`, so stepped ranges are valid."
     }
+  },
+  "2026-12-14": {
+    "sonnet": {
+      "cause": "model",
+      "checked": "2026-12-14",
+      "by": "claude-opus-5-5",
+      "note": "The parser treats a `?` day field as matching every day but still sends `?` to the value parser, so expressions like `0 7 ? * ?` raise `ValueError` when the spec says `?` means the same as `*`. It also accepts `L/2` and drops the step, but the spec allows `/S` only after `*`, `N` or `A-B` and lists `L` as a separate item."
+    }
   }
 }

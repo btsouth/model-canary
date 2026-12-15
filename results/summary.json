@@ -1,22 +1,22 @@
 {
   "schema": 2,
   "task_version": 3,
-  "updated": "2026-12-14T11:22:48+00:00",
-  "date": "2026-12-14",
+  "updated": "2026-12-15T11:08:20+00:00",
+  "date": "2026-12-15",
   "variant": {
-    "split": "split",
-    "tie": "earlier",
-    "sep": ";",
+    "split": "allocate_units",
+    "tie": "later",
+    "sep": ",",
     "quote": "\"",
     "rounding": "half_up",
-    "who": "person",
-    "symbol": "$",
+    "who": "account",
+    "symbol": "\u20ac",
     "schedule": {
       "rule": "and",
       "wrap": true,
-      "years": 50
+      "years": 10
     },
-    "units": "hms"
+    "units": "wdhms"
   },
   "hidden_total": 157,
   "events": [
@@ -191,37 +191,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-21",
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "plan": "Claude Ultra",
       "effort": "medium",
-      "runs": 46,
+      "runs": 47,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
       "median_seconds_30": 113.3,
       "latest": {
-        "date": "2026-12-14",
-        "seed": "2026-12-14",
+        "date": "2026-12-15",
+        "seed": "2026-12-15",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 125.7,
+        "wall_seconds": 105.7,
         "tokens": {
-          "input": 20,
-          "cache_read": 200436,
-          "cache_write": 23408,
-          "output": 14030,
-          "reasoning": 6082
+          "input": 16,
+          "cache_read": 136059,
+          "cache_write": 27771,
+          "output": 12236,
+          "reasoning": 5059
         },
-        "api_cost_usd": 0.5080312,
+        "api_cost_usd": 0.49416380000000004,
         "limits": {
           "before": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           },
           "after": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -1284,6 +1284,29 @@
           "plan": "Claude Ultra",
           "tokens": 237894,
           "output": 14030
+        },
+        {
+          "date": "2026-12-15",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 105.7,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": null,
+              "seven_day": 0.74
+            },
+            "after": {
+              "five_hour": null,
+              "seven_day": 0.74
+            }
+          },
+          "api_cost_usd": 0.49416380000000004,
+          "turns": 8,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 176082,
+          "output": 12236
         }
       ]
     },
@@ -1297,37 +1320,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-13",
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "plan": "Claude Ultra",
       "effort": "medium",
-      "runs": 29,
+      "runs": 30,
       "pass_rate_30": 1.0,
       "mean_score_30": 1.0,
-      "median_seconds_30": 102.1,
+      "median_seconds_30": 101.8,
       "latest": {
-        "date": "2026-12-14",
-        "seed": "2026-12-14",
+        "date": "2026-12-15",
+        "seed": "2026-12-15",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 97.0,
+        "wall_seconds": 100.5,
         "tokens": {
-          "input": 6,
-          "cache_read": 24696,
-          "cache_write": 24003,
-          "output": 10108,
-          "reasoning": 3794
+          "input": 8,
+          "cache_read": 47407,
+          "cache_write": 24026,
+          "output": 10381,
+          "reasoning": 4297
         },
-        "api_cost_usd": 0.3991472,
+        "api_cost_usd": 0.40934139999999997,
         "limits": {
           "before": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           },
           "after": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -1999,6 +2022,29 @@
           "plan": "Claude Ultra",
           "tokens": 58813,
           "output": 10108
+        },
+        {
+          "date": "2026-12-15",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 100.5,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": null,
+              "seven_day": 0.74
+            },
+            "after": {
+              "five_hour": null,
+              "seven_day": 0.74
+            }
+          },
+          "api_cost_usd": 0.40934139999999997,
+          "turns": 4,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 81822,
+          "output": 10381
         }
       ]
     },
@@ -2794,37 +2840,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-30",
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "plan": "Claude Ultra",
       "effort": "medium",
-      "runs": 37,
+      "runs": 38,
       "pass_rate_30": 0.667,
       "mean_score_30": 0.998,
-      "median_seconds_30": 68.6,
+      "median_seconds_30": 70.5,
       "latest": {
-        "date": "2026-12-14",
-        "seed": "2026-12-14",
-        "passed": false,
-        "score": 0.987,
-        "hidden_passed": 155,
+        "date": "2026-12-15",
+        "seed": "2026-12-15",
+        "passed": true,
+        "score": 1.0,
+        "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 74.2,
+        "wall_seconds": 71.5,
         "tokens": {
           "input": 10,
-          "cache_read": 69256,
-          "cache_write": 18487,
-          "output": 10280,
-          "reasoning": 4381
+          "cache_read": 67037,
+          "cache_write": 17080,
+          "output": 9816,
+          "reasoning": 4438
         },
-        "api_cost_usd": 0.1836936,
+        "api_cost_usd": 0.1732037,
         "limits": {
           "before": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           },
           "after": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -3796,6 +3842,29 @@
             "by": "claude-opus-5-5",
             "note": "The parser treats a `?` day field as matching every day but still sends `?` to the value parser, so expressions like `0 7 ? * ?` raise `ValueError` when the spec says `?` means the same as `*`. It also accepts `L/2` and drops the step, but the spec allows `/S` only after `*`, `N` or `A-B` and lists `L` as a separate item."
           }
+        },
+        {
+          "date": "2026-12-15",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 71.5,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": null,
+              "seven_day": 0.74
+            },
+            "after": {
+              "five_hour": null,
+              "seven_day": 0.74
+            }
+          },
+          "api_cost_usd": 0.1732037,
+          "turns": 5,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 93943,
+          "output": 9816
         }
       ]
     },
@@ -3809,37 +3878,37 @@
       "retired": null,
       "until": null,
       "first": "2026-10-30",
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "plan": "Claude Ultra",
       "effort": "medium",
-      "runs": 37,
+      "runs": 38,
       "pass_rate_30": 0.933,
       "mean_score_30": 1.0,
-      "median_seconds_30": 146.2,
+      "median_seconds_30": 153.5,
       "latest": {
-        "date": "2026-12-14",
-        "seed": "2026-12-14",
+        "date": "2026-12-15",
+        "seed": "2026-12-15",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 173.2,
+        "wall_seconds": 158.3,
         "tokens": {
-          "input": 14,
-          "cache_read": 223854,
-          "cache_write": 52781,
-          "output": 40319,
-          "reasoning": 30385
+          "input": 20,
+          "cache_read": 363126,
+          "cache_write": 47819,
+          "output": 36430,
+          "reasoning": 26577
         },
-        "api_cost_usd": 0.03295564,
+        "api_cost_usd": 0.03141206,
         "limits": {
           "before": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           },
           "after": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -4722,6 +4791,29 @@
           "plan": "Claude Ultra",
           "tokens": 316968,
           "output": 40319
+        },
+        {
+          "date": "2026-12-15",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 158.3,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": null,
+              "seven_day": 0.74
+            },
+            "after": {
+              "five_hour": null,
+              "seven_day": 0.74
+            }
+          },
+          "api_cost_usd": 0.03141206,
+          "turns": 19,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 447395,
+          "output": 36430
         }
       ]
     },
@@ -4735,37 +4827,37 @@
       "retired": null,
       "until": null,
       "first": "2026-11-15",
-      "last": "2026-12-14",
+      "last": "2026-12-15",
       "plan": "Claude Ultra",
       "effort": "high",
-      "runs": 28,
-      "pass_rate_30": 0.964,
+      "runs": 29,
+      "pass_rate_30": 0.966,
       "mean_score_30": 1.0,
-      "median_seconds_30": 300.5,
+      "median_seconds_30": 294.5,
       "latest": {
-        "date": "2026-12-14",
-        "seed": "2026-12-14",
+        "date": "2026-12-15",
+        "seed": "2026-12-15",
         "passed": true,
         "score": 1.0,
         "hidden_passed": 157,
         "hidden_total": 157,
-        "wall_seconds": 243.3,
+        "wall_seconds": 284.5,
         "tokens": {
-          "input": 32,
-          "cache_read": 926226,
-          "cache_write": 71843,
-          "output": 55601,
-          "reasoning": 40623
+          "input": 40,
+          "cache_read": 1264356,
+          "cache_write": 79482,
+          "output": 66423,
+          "reasoning": 45983
         },
-        "api_cost_usd": 0.05143455999999999,
+        "api_cost_usd": 0.06175546,
         "limits": {
           "before": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           },
           "after": {
             "five_hour": null,
-            "seven_day": 0.67
+            "seven_day": 0.74
           }
         },
         "harness_version": "2.1.319 (Claude Code)"
@@ -5423,6 +5515,29 @@
           "plan": "Claude Ultra",
           "tokens": 1053702,
           "output": 55601
+        },
+        {
+          "date": "2026-12-15",
+          "passed": true,
+          "score": 1.0,
+          "wall_seconds": 284.5,
+          "over_limit": false,
+          "limits": {
+            "before": {
+              "five_hour": null,
+              "seven_day": 0.74
+            },
+            "after": {
+              "five_hour": null,
+              "seven_day": 0.74
+            }
+          },
+          "api_cost_usd": 0.06175546,
+          "turns": 25,
+          "harness_version": "2.1.319 (Claude Code)",
+          "plan": "Claude Ultra",
+          "tokens": 1410301,
+          "output": 66423
         }
       ]
     },

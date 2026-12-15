@@ -1,14 +1,16 @@
 # model-canary
 
-Every morning each model I pay for gets the same kind of coding task. The task's difficulty
-never changes, so if the results change, the model or the plan changed. It answers three
+> **Retired (2026-12-15):** The daily run is no longer active. Recorded runs from October to December 2026 stay archived here and at [btso.dev/bench](https://btso.dev/bench).
+
+Every morning each model I pay for got the same kind of coding task. The task's difficulty
+never changed, so if the results changed, the model or the plan changed. It answered three
 questions:
 
 - **Is it worse?** How much of the task did it get right?
 - **Is it slower?** How long did the fix take?
 - **Is it stingier?** How much of the plan's 5-hour and weekly limit did one run use?
 
-Results are published on [btso.dev](https://btso.dev).
+Archived results remain published on [btso.dev/bench](https://btso.dev/bench).
 
 ## The task
 

@@ -4,9 +4,9 @@ name: Freshness
 # This checks the published results from outside every morning after the run: an issue
 # labelled canary-down opens (or gets a comment) when no run landed today or an active model
 # has no result for the day, and closes once a run is complete again.
+# Retired on 2026-12-15. The daily schedule is disabled so this workflow no longer
+# opens canary-down issues; manual workflow_dispatch remains if ever revived.
 on:
-  schedule:
-    - cron: '0 15 * * *'
   workflow_dispatch:
 
 permissions:
